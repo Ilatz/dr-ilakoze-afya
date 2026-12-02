@@ -260,15 +260,6 @@ async function signUpUser(){
     alert("Usajili umetumwa. Angalia email yako kwa uthibitisho.");
   }
   refreshAuthUI();
-}
-  const values=getAuthValues();if(!values)return;
-  const {data,error}=await supabaseClient.auth.signUp({email:values.email,password:values.password});
-  if(error){alert("Usajili haukufanikiwa: "+error.message);return;}
-  if(data.session){
-    alert("Akaunti imeundwa na umeingia.");
-  }else{
-    alert("Usajili umetumwa. Angalia email yako kwa ujumbe wa uthibitisho ikiwa Supabase inahitaji uthibitisho.");
-  }
   refreshAuthUI();
 }
 async function signInUser(){
