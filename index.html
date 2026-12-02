@@ -2,203 +2,827 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102B50">
-  <title>Dr. Ilakoze Afya</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062b55">
+<title>DR. ILAKOZE AFYA</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+  --blue: #062b55;
+  --blue2: #0b477e;
+  --gold: #f4c542;
+  --red: #d92735;
+  --white: #ffffff;
+  --bg: #f3f6fa;
+  --text: #172638;
+  --muted: #66758a;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      color: #102B50;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: #102B50;
-      color: white;
-      padding: 25px 20px;
-      border-bottom: 5px solid #e8bd4d;
-    }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
 
-    header h1 {
-      font-size: 25px;
-      margin-bottom: 8px;
-    }
+header {
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  color: white;
+  padding: 24px 16px 28px;
+  border-bottom: 5px solid var(--gold);
+}
 
-    header p {
-      color: #dce8f7;
-      font-size: 14px;
-    }
+.top {
+  max-width: 1000px;
+  margin: auto;
+}
 
-    .container {
-      padding: 20px;
-      max-width: 700px;
-      margin: auto;
-    }
+.brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
 
-    .welcome {
-      margin-bottom: 20px;
-    }
+.brand span {
+  color: var(--gold);
+}
 
-    .welcome h2 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
+.tagline {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: .9;
+}
 
-    .welcome p {
-      color: #64748b;
-      font-size: 14px;
-    }
+.search {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 20px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+}
 
-    .search {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #d5deea;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      font-size: 15px;
-    }
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 16px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+.section-title {
+  font-size: 20px;
+  color: var(--blue);
+  margin: 22px 0 12px;
+  font-weight: 800;
+}
 
-    .card {
-      background: white;
-      padding: 20px 15px;
-      border-radius: 15px;
-      box-shadow: 0 3px 12px #102b5010;
-      border: 1px solid #e5eaf1;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
-    .card .icon {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 15px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
 
-    .card h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
+.category {
+  text-align: center;
+  font-weight: 700;
+  color: var(--blue);
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
 
-    .card p {
-      color: #64748b;
-      font-size: 13px;
-      line-height: 1.5;
-    }
+.category .emoji {
+  font-size: 28px;
+}
 
-    .premium {
-      margin-top: 20px;
-      background: #fff;
-      padding: 20px;
-      border-radius: 15px;
-      border-left: 5px solid #e8bd4d;
-    }
+.article-title {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
 
-    .premium h3 {
-      margin-bottom: 10px;
-    }
+.article-desc {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
 
-    .premium p {
-      font-size: 14px;
-      color: #64748b;
-      line-height: 1.6;
-    }
+.price {
+  color: var(--red);
+  font-weight: 800;
+  margin: 10px 0;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      font-size: 12px;
-    }
-  </style>
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--blue);
+  width: 100%;
+  margin-top: 10px;
+}
+
+.red {
+  background: var(--red);
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.plan {
+  border: 2px solid var(--gold);
+}
+
+.plan h3 {
+  color: var(--blue);
+  margin-top: 0;
+}
+
+.plan-price {
+  font-size: 22px;
+  color: var(--red);
+  font-weight: 900;
+}
+
+.notice {
+  background: #fff6d7;
+  color: #674e00;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.nav button {
+  background: white;
+  color: var(--blue);
+  border: 1px solid #d7e0eb;
+}
+
+.nav button.active {
+  background: var(--blue);
+  color: white;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.modal-box h2 {
+  color: var(--blue);
+}
+
+.close {
+  background: var(--red);
+  color: white;
+  float: right;
+}
+
+.article-body {
+  line-height: 1.7;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+@media (min-width: 650px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>DR. ILAKOZE AFYA</h1>
-    <p>Elimu ya afya • Ushauri • Huduma za afya</p>
-  </header>
-
-  <main class="container">
-
-    <section class="welcome">
-      <h2>Karibu kwenye Afya App</h2>
-      <p>Jifunze, uliza maswali na pata huduma za afya.</p>
-    </section>
+<header>
+  <div class="top">
+    <div class="brand">DR. ILAKOZE <span>AFYA</span></div>
+    <div class="tagline">Elimu ya afya, lishe na maisha bora</div>
 
     <input
       class="search"
+      id="search"
       type="search"
-      placeholder="Tafuta somo la afya..."
+      placeholder="Tafuta makala au mada ya afya..."
+      oninput="searchArticles()"
     >
+  </div>
+</header>
 
-    <section class="grid">
+<main>
+
+  <div class="nav">
+    <button class="active" onclick="showSection('home', this)">Nyumbani</button>
+    <button onclick="showSection('articles', this)">Makala</button>
+    <button onclick="showSection('premium', this)">Premium</button>
+    <button onclick="showSection('offline', this)">Offline</button>
+  </div>
+
+  <section id="home">
+
+    <div class="section-title">Karibu DR. ILAKOZE AFYA</div>
+
+    <div class="card">
+      <div class="article-title">Jifunze kuhusu afya yako</div>
+      <div class="article-desc">
+        Pata elimu kuhusu afya, lishe, dawa, ujauzito na
+        namna ya kujilinda dhidi ya magonjwa.
+      </div>
+    </div>
+
+    <div class="section-title">Makundi ya Afya</div>
+    <div class="grid" id="categories"></div>
+
+    <div class="section-title">Huduma Zetu</div>
+    <div class="grid">
 
       <div class="card">
-        <div class="icon">📚</div>
-        <h3>Masomo ya Afya</h3>
-        <p>Jifunze kuhusu afya na lishe.</p>
+        <div class="article-title">❓ Uliza Swali</div>
+        <div class="article-desc">Tuma swali lako kuhusu afya.</div>
+        <button class="primary" onclick="openService('question')">Uliza Swali</button>
       </div>
 
       <div class="card">
-        <div class="icon">🔒</div>
-        <h3>Makala Premium</h3>
-        <p>Soma makala baada ya kulipia.</p>
+        <div class="article-title">👨‍⚕️ Chat na Daktari</div>
+        <div class="price">TSh 10,000</div>
+        <div class="article-desc">Huduma ya mazungumzo na daktari.</div>
+        <button class="red" onclick="openService('doctor')">Endelea</button>
       </div>
 
       <div class="card">
-        <div class="icon">❓</div>
-        <h3>Uliza Swali</h3>
-        <p>Uliza maswali kuhusu afya.</p>
+        <div class="article-title">📅 Miadi</div>
+        <div class="article-desc">Panga miadi ya ushauri wa afya.</div>
+        <button class="primary" onclick="openService('appointment')">Panga Miadi</button>
       </div>
 
       <div class="card">
-        <div class="icon">🩺</div>
-        <h3>Onana na Daktari</h3>
-        <p>Pata huduma za wataalamu wa afya.</p>
+        <div class="article-title">🛍️ Duka la Afya</div>
+        <div class="article-desc">Angalia bidhaa za afya.</div>
+        <button class="primary" onclick="openService('store')">Fungua Duka</button>
       </div>
 
-      <div class="card">
-        <div class="icon">🛍️</div>
-        <h3>Duka la Afya</h3>
-        <p>Angalia bidhaa za afya na lishe.</p>
+    </div>
+
+    <div class="section-title">Makala Mpya</div>
+    <div class="grid" id="homeArticles"></div>
+
+  </section>
+
+  <section id="articles" class="hidden">
+    <div class="section-title">Makala za Afya</div>
+    <div class="grid" id="allArticles"></div>
+  </section>
+
+  <section id="premium" class="hidden">
+    <div class="section-title">Makala za Premium</div>
+    <div class="grid" id="premiumArticles"></div>
+
+    <div class="section-title">Vifurushi vya Premium</div>
+    <div class="grid">
+
+      <div class="card plan">
+        <h3>Mwezi 1</h3>
+        <div class="plan-price">TSh 3,000</div>
+        <button class="gold" onclick="buyPlan('Mwezi 1', 3000)">Chagua Kifurushi</button>
       </div>
 
-      <div class="card">
-        <div class="icon">⭐</div>
-        <h3>Premium</h3>
-        <p>Fungua makala za kulipia.</p>
+      <div class="card plan">
+        <h3>Miezi 3</h3>
+        <div class="plan-price">TSh 5,000</div>
+        <button class="gold" onclick="buyPlan('Miezi 3', 5000)">Chagua Kifurushi</button>
       </div>
 
-    </section>
+      <div class="card plan">
+        <h3>Miezi 6</h3>
+        <div class="plan-price">TSh 9,000</div>
+        <button class="gold" onclick="buyPlan('Miezi 6', 9000)">Chagua Kifurushi</button>
+      </div>
 
-    <section class="premium">
-      <h3>🔐 Makala za Premium</h3>
-      <p>
-        Makala maalumu za afya zitahitaji malipo.
-        Bei ya kuanzia ni TSh 2,000 kwa makala moja.
-        Pia kutakuwa na usajili wa mwezi.
-      </p>
-    </section>
+      <div class="card plan">
+        <h3>Miezi 12</h3>
+        <div class="plan-price">TSh 17,000</div>
+        <button class="gold" onclick="buyPlan('Miezi 12', 17000)">Chagua Kifurushi</button>
+      </div>
 
-  </main>
+    </div>
 
-  <footer>
-    © 2026 Dr. Ilakoze Afya
-    <br>
-    Elimu ya afya kwa jamii
-  </footer>
+    <div class="notice">
+      Makala ya Premium ni TSh 2,000 kwa makala moja.
+      Vifurushi vya Premium vinahitaji mfumo wa malipo
+      na uthibitishaji kabla ya kufunguliwa.
+    </div>
+  </section>
+
+  <section id="offline" class="hidden">
+    <div class="section-title">Makala Zilizohifadhiwa Offline</div>
+    <div class="article-desc">
+      Makala utakazohifadhi zitaonekana hapa kwenye kifaa hiki.
+    </div>
+    <div class="grid" id="offlineArticles"></div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>DR. ILAKOZE AFYA</strong><br>
+  Elimu ya afya kwa jamii<br>
+  © 2026 DR. ILAKOZE AFYA
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">Funga ✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const categories = [
+  ["Afya ya Wanawake", "👩"],
+  ["Afya ya Mwanamume", "👨"],
+  ["Afya ya Watoto", "👶"],
+  ["Lishe Bora", "🥗"],
+  ["Dawa", "💊"],
+  ["Ujauzito", "🤰"],
+  ["Vyakula na Vinywaji", "🍎"],
+  ["Video za Afya", "🎥"],
+  ["Elimu ya Miti Dawa", "🌿"],
+  ["Vidokezo vya Afya", "🩺"]
+];
+
+const articles = [
+  {
+    id: 1,
+    title: "Umuhimu wa kunywa maji",
+    category: "Lishe Bora",
+    premium: false,
+    desc: "Jifunze umuhimu wa maji katika mwili.",
+    body: `Maji ni muhimu kwa mwili wa binadamu.
+
+Husaidia kudumisha kiwango cha maji mwilini, kusafirisha virutubisho na kusaidia mwili kudhibiti joto.
+
+Kunywa maji kulingana na mahitaji ya mwili, hali ya hewa na shughuli unazofanya.
+
+Maji hayawezi kuchukua nafasi ya matibabu pale mtu anapokuwa mgonjwa.`
+  },
+  {
+    id: 2,
+    title: "Lishe bora kwa afya ya kila siku",
+    category: "Lishe Bora",
+    premium: false,
+    desc: "Misingi ya kula chakula chenye virutubisho.",
+    body: `Lishe bora husaidia mwili kupata nguvu na virutubisho.
+
+Kula vyakula vya makundi mbalimbali:
+- Nafaka na vyakula vya wanga
+- Mboga za majani
+- Matunda
+- Vyakula vya protini
+- Mafuta yenye afya kwa kiasi
+
+Punguza matumizi ya chumvi, sukari nyingi na vyakula vilivyosindikwa kupita kiasi.`
+  },
+  {
+    id: 3,
+    title: "Afya ya wanawake na uchunguzi",
+    category: "Afya ya Wanawake",
+    premium: true,
+    desc: "Elimu kuhusu umuhimu wa uchunguzi wa afya.",
+    body: `Afya ya wanawake inahitaji ufuatiliaji wa mara kwa mara.
+
+Ni muhimu kupata ushauri wa mtaalamu kuhusu uchunguzi unaofaa kulingana na umri, historia ya afya na dalili.
+
+Usipuuzie dalili kama kutokwa damu kusiko kawaida, maumivu makali au mabadiliko yanayoendelea.`
+  },
+  {
+    id: 4,
+    title: "Afya ya mwanaume",
+    category: "Afya ya Mwanamume",
+    premium: false,
+    desc: "Mambo ya msingi ya kuzingatia katika afya ya mwanaume.",
+    body: `Afya ya mwanaume inahusisha afya ya mwili na akili.
+
+Fanya mazoezi kwa usalama, kula lishe bora, epuka tumbaku na punguza matumizi ya pombe.
+
+Pata uchunguzi wa afya na ushauri wa mtaalamu unapohitaji.`
+  },
+  {
+    id: 5,
+    title: "Dalili za hatari kwa mtoto",
+    category: "Afya ya Watoto",
+    premium: false,
+    desc: "Dalili zinazohitaji mtoto apelekwe hospitali.",
+    body: `Mpeleke mtoto kupata huduma ya haraka ikiwa:
+
+- Anapata shida kupumua
+- Anashindwa kunywa au kunyonya
+- Ana degedege
+- Anakuwa mlegevu sana au haamki vizuri
+- Ana dalili za upungufu mkubwa wa maji mwilini
+
+Usimpe mtoto dawa bila ushauri unaofaa wa mtaalamu.`
+  },
+  {
+    id: 6,
+    title: "Uangalizi wakati wa ujauzito",
+    category: "Ujauzito",
+    premium: true,
+    desc: "Umuhimu wa kliniki ya wajawazito.",
+    body: `Hudhuria kliniki ya wajawazito kwa ratiba uliyopewa.
+
+Kliniki husaidia kufuatilia afya ya mama na mtoto, kutoa vipimo na ushauri wa lishe.
+
+Tafuta huduma ya haraka ikiwa una damu nyingi, maumivu makali, degedege au shida ya kupumua.`
+  },
+  {
+    id: 7,
+    title: "Usalama wa matumizi ya dawa",
+    category: "Dawa",
+    premium: false,
+    desc: "Mambo ya kuzingatia kabla ya kutumia dawa.",
+    body: `Tumia dawa kwa maelekezo ya mtaalamu wa afya.
+
+Usibadilishe dozi mwenyewe, usitumie dawa za mtu mwingine na usichanganye dawa bila ushauri.
+
+Mwambie mtaalamu kuhusu dawa nyingine unazotumia na mzio wowote ulionao.`
+  },
+  {
+    id: 8,
+    title: "Vyakula vyenye virutubisho",
+    category: "Vyakula na Vinywaji",
+    premium: false,
+    desc: "Mifano ya vyakula vinavyosaidia lishe bora.",
+    body: `Vyakula mbalimbali hutoa virutubisho tofauti.
+
+Maharage, mayai, samaki, mboga, matunda na nafaka vinaweza kuwa sehemu ya mlo wenye uwiano.
+
+Chagua vyakula vinavyopatikana kwa urahisi na vinavyolingana na mahitaji yako.`
+  },
+  {
+    id: 9,
+    title: "Miti dawa na tahadhari",
+    category: "Elimu ya Miti Dawa",
+    premium: true,
+    desc: "Mambo ya kujua kabla ya kutumia mimea tiba.",
+    body: `Mimea tiba inaweza kuwa na viambato vinavyoathiri mwili na kuingiliana na dawa nyingine.
+
+Usidhani kuwa kila mmea ni salama kwa sababu ni wa asili.
+
+Wajawazito, watoto na watu wanaotumia dawa za hospitali wanapaswa kupata ushauri wa mtaalamu kabla ya kutumia bidhaa za miti dawa.`
+  },
+  {
+    id: 10,
+    title: "Vidokezo vya afya kila siku",
+    category: "Vidokezo vya Afya",
+    premium: false,
+    desc: "Tabia rahisi za kusaidia afya.",
+    body: `Vidokezo vya afya:
+- Kula mlo wenye uwiano
+- Fanya mazoezi kulingana na uwezo wako
+- Lala muda wa kutosha
+- Osha mikono kwa sabuni
+- Epuka tumbaku
+- Pata uchunguzi wa afya unapohitajika`
+  },
+  {
+    id: 11,
+    title: "Video za elimu ya afya",
+    category: "Video za Afya",
+    premium: false,
+    desc: "Sehemu ya video za elimu ya afya itaongezwa.",
+    body: `Video za elimu ya afya zitaongezwa hapa.
+
+Video zitakapowekwa, unaweza kuzitazama kupitia sehemu hii.`
+  }
+];
+
+function renderCategories() {
+  const container = document.getElementById("categories");
+  container.innerHTML = "";
+
+  categories.forEach(([name, emoji]) => {
+    const card = document.createElement("div");
+    card.className = "card category";
+    card.innerHTML = `<div class="emoji">${emoji}</div><div>${name}</div>`;
+    card.onclick = () => showCategory(name);
+    container.appendChild(card);
+  });
+}
+
+function articleCard(article) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const premiumLabel = article.premium
+    ? `<div class="price">🔒 Premium · TSh 2,000</div>`
+    : `<div class="price">Makala ya Bure</div>`;
+
+  card.innerHTML = `
+    <div class="article-title">${article.title}</div>
+    <div class="article-desc">${article.desc}</div>
+    ${premiumLabel}
+    <button class="primary">Soma Makala</button>
+    <button class="gold">Hifadhi Offline</button>
+  `;
+
+  card.querySelector(".primary").onclick = () => readArticle(article.id);
+  card.querySelector(".gold").onclick = () => saveOffline(article.id);
+
+  return card;
+}
+
+function renderArticles() {
+  const all = document.getElementById("allArticles");
+  const home = document.getElementById("homeArticles");
+  const premium = document.getElementById("premiumArticles");
+
+  all.innerHTML = "";
+  home.innerHTML = "";
+  premium.innerHTML = "";
+
+  articles.forEach(article => {
+    all.appendChild(articleCard(article));
+
+    if (home.children.length < 4) {
+      home.appendChild(articleCard(article));
+    }
+
+    if (article.premium) {
+      premium.appendChild(articleCard(article));
+    }
+  });
+}
+
+function showSection(section, button) {
+  ["home", "articles", "premium", "offline"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(section).classList.remove("hidden");
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  if (section === "offline") renderOffline();
+}
+
+function showCategory(category) {
+  const matching = articles.filter(a => a.category === category);
+
+  document.getElementById("modalContent").innerHTML =
+    `<h2>${category}</h2><div class="grid" id="categoryResults"></div>`;
+
+  const results = document.getElementById("categoryResults");
+
+  if (matching.length === 0) {
+    results.innerHTML = `<div class="card">Makala za kundi hili zitaongezwa hivi karibuni.</div>`;
+  } else {
+    matching.forEach(article => results.appendChild(articleCard(article)));
+  }
+
+  openModal();
+}
+
+function readArticle(id) {
+  const article = articles.find(a => a.id === id);
+  if (!article) return;
+
+  if (article.premium) {
+    document.getElementById("modalContent").innerHTML = `
+      <h2>${article.title}</h2>
+      <p>${article.desc}</p>
+      <div class="notice">
+        Makala hii ni Premium. Bei ya makala moja ni TSh 2,000.
+        Ili kuisoma, malipo na uthibitishaji wa akaunti vinahitaji
+        kuunganishwa kwenye mfumo.
+      </div>
+      <button class="red" onclick="alert('Mfumo wa malipo bado unaandaliwa.')">
+        Lipa TSh 2,000
+      </button>
+    `;
+    openModal();
+    return;
+  }
+
+  document.getElementById("modalContent").innerHTML = `
+    <h2>${article.title}</h2>
+    <div class="article-body">${article.body}</div>
+    <button class="gold" onclick="saveOffline(${article.id})">
+      Hifadhi Offline
+    </button>
+  `;
+
+  openModal();
+}
+
+function saveOffline(id) {
+  let saved = JSON.parse(localStorage.getItem("offlineArticles") || "[]");
+
+  if (!saved.includes(id)) {
+    saved.push(id);
+    localStorage.setItem("offlineArticles", JSON.stringify(saved));
+  }
+
+  alert("Makala imehifadhiwa kwenye kifaa hiki.");
+}
+
+function renderOffline() {
+  const container = document.getElementById("offlineArticles");
+  container.innerHTML = "";
+
+  const saved = JSON.parse(localStorage.getItem("offlineArticles") || "[]");
+
+  const savedArticles = articles.filter(a => saved.includes(a.id));
+
+  if (savedArticles.length === 0) {
+    container.innerHTML = `<div class="card">Bado hujahifadhi makala yoyote.</div>`;
+    return;
+  }
+
+  savedArticles.forEach(article => {
+    container.appendChild(articleCard(article));
+  });
+}
+
+function searchArticles() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const results = articles.filter(article =>
+    article.title.toLowerCase().includes(query) ||
+    article.category.toLowerCase().includes(query) ||
+    article.desc.toLowerCase().includes(query)
+  );
+
+  document.getElementById("modalContent").innerHTML =
+    `<h2>Matokeo ya Utafutaji</h2><div class="grid" id="searchResults"></div>`;
+
+  const container = document.getElementById("searchResults");
+
+  if (query.length === 0) {
+    closeModal();
+    return;
+  }
+
+  if (results.length === 0) {
+    container.innerHTML = `<div class="card">Hakuna makala iliyopatikana.</div>`;
+  } else {
+    results.forEach(article => container.appendChild(articleCard(article)));
+  }
+
+  openModal();
+}
+
+function buyPlan(name, price) {
+  document.getElementById("modalContent").innerHTML = `
+    <h2>Kifurushi cha ${name}</h2>
+    <div class="plan-price">TSh ${price.toLocaleString()}</div>
+    <div class="notice">
+      Mfumo wa malipo na uanzishaji wa Premium bado unaandaliwa.
+      Kifurushi hakitaanza mpaka malipo yawe yameunganishwa
+      na kuthibitishwa.
+    </div>
+    <button class="red" onclick="alert('Malipo bado hayajaunganishwa.')">
+      Endelea na Malipo
+    </button>
+  `;
+  openModal();
+}
+
+function openService(type) {
+  let title = "";
+  let content = "";
+
+  if (type === "question") {
+    title = "Uliza Swali";
+    content = `
+      <p>Andika swali lako kuhusu afya.</p>
+      <textarea id="serviceText" rows="5" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc"></textarea>
+      <button class="primary" onclick="alert('Kutuma maswali kutahitaji mfumo wa akaunti na database.')">Tuma Swali</button>
+    `;
+  }
+
+  if (type === "doctor") {
+    title = "Chat na Daktari";
+    content = `
+      <div class="price">TSh 10,000</div>
+      <p>Huduma ya chat na daktari.</p>
+      <div class="notice">
+        Malipo na mfumo wa kuunganisha daktari bado unaandaliwa.
+      </div>
+      <button class="red" onclick="alert('Chat na daktari bado haijaunganishwa.')">Endelea</button>
+    `;
+  }
+
+  if (type === "appointment") {
+    title = "Panga Miadi";
+    content = `
+      <p>Chagua tarehe unayotaka.</p>
+      <input type="date" id="appointmentDate" style="padding:12px;width:100%">
+      <button class="primary" onclick="alert('Miadi itahitaji mfumo wa database.')">Omba Miadi</button>
+    `;
+  }
+
+  if (type === "store") {
+    title = "Duka la Afya";
+    content = `
+      <p>Bidhaa za afya zitaonyeshwa hapa.</p>
+      <div class="notice">
+        Duka na mfumo wa kuagiza bidhaa utaongezwa katika hatua inayofuata.
+      </div>
+    `;
+  }
+
+  document.getElementById("modalContent").innerHTML =
+    `<h2>${title}</h2>${content}`;
+
+  openModal();
+}
+
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+renderCategories();
+renderArticles();
+</script>
 
 </body>
 </html>
