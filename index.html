@@ -21,123 +21,70 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial, sans-serif;
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif
 }
 header{
   background:linear-gradient(120deg,var(--blue),#102c65);
-  padding:25px 18px 28px;
-  border-bottom:5px solid var(--gold);
+  padding:25px 18px 28px;border-bottom:5px solid var(--gold)
 }
-.brand{
-  font-size:25px;
-  font-weight:900;
-}
+.brand{font-size:25px;font-weight:900}
 .brand span{color:var(--gold)}
 header p{margin:8px 0 18px;font-size:17px}
 .search{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:13px;
-  background:#292d33;
-  color:white;
-  font-size:16px;
+  width:100%;padding:15px;border:0;border-radius:13px;
+  background:#292d33;color:white;font-size:16px
 }
-nav{
-  display:flex;
-  gap:8px;
-  padding:18px;
-  overflow-x:auto;
-}
+nav{display:flex;gap:8px;padding:18px;overflow-x:auto}
 nav button{
-  flex-shrink:0;
-  border:0;
-  border-radius:12px;
-  padding:14px 16px;
-  background:#44484e;
-  color:white;
-  font-weight:bold;
+  flex-shrink:0;border:0;border-radius:12px;
+  padding:14px 16px;background:#44484e;color:white;
+  font-weight:bold
 }
 nav button.active{background:var(--blue2)}
 main{padding:0 18px 35px}
 h2{font-size:22px;color:#c7e6ff}
 .category-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px
 }
 .category-card{
-  min-height:108px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:17px;
-  color:#c9e5ff;
-  padding:15px 8px;
-  font-size:16px;
-  font-weight:bold;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
+  min-height:108px;background:var(--card);
+  border:1px solid var(--line);border-radius:17px;
+  color:#c9e5ff;padding:15px 8px;font-size:16px;
+  font-weight:bold;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px
 }
 .category-card span{font-size:27px}
 .panel{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px;
-  margin:15px 0;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px;margin:15px 0
 }
 .panel h3{margin-top:0;color:#c7e6ff}
 .article{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:16px;
-  margin:12px 0;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:15px;padding:16px;margin:12px 0
 }
 .article h3{margin:0 0 8px;color:#d5eaff}
 .article p{color:var(--muted);line-height:1.6}
 button.action{
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  background:var(--blue2);
-  color:white;
-  font-weight:bold;
-  margin:5px 5px 5px 0;
+  border:0;border-radius:10px;padding:12px 15px;
+  background:var(--blue2);color:white;font-weight:bold;
+  margin:5px 5px 5px 0
 }
 button.gold{background:var(--gold);color:#111}
 button.red{background:var(--red)}
-.price{
-  color:var(--gold);
-  font-size:23px;
-  font-weight:900;
-}
-.locked{
-  border:1px solid #755f2b;
-  background:#29251b;
-}
+.price{color:var(--gold);font-size:23px;font-weight:900}
+.locked{border:1px solid #755f2b;background:#29251b}
 .hidden{display:none!important}
 .notice{
-  background:#29251b;
-  border:1px solid #755f2b;
-  border-radius:12px;
-  padding:13px;
-  color:#f4df9b;
-  font-size:13px;
-  line-height:1.6;
-  margin:14px 0;
+  background:#29251b;border:1px solid #755f2b;
+  border-radius:12px;padding:13px;color:#f4df9b;
+  font-size:13px;line-height:1.6;margin:14px 0
 }
 footer{
-  text-align:center;
-  background:var(--blue);
-  padding:28px 12px;
-  line-height:1.5;
+  text-align:center;background:var(--blue);
+  padding:28px 12px;line-height:1.5
 }
 .small{font-size:13px;color:var(--muted)}
 @media(max-width:420px){
@@ -179,7 +126,8 @@ footer{
 </div>
 
 <div id="premiumSection" class="hidden">
-  <h2>Vifurushi vya Premium</h2>
+  <h2 id="premiumTitle">Vifurushi vya Premium</h2>
+
   <div class="notice">
     Makundi mengi yanahitaji usajili wa Premium.
     Makundi ya bure ni Afya ya Watoto, Lishe Bora
@@ -234,6 +182,13 @@ footer{
   <div id="searchResults"></div>
 </div>
 
+<div class="notice">
+  <strong>Taarifa muhimu:</strong>
+  App hii ni ya elimu ya afya. Taarifa kuhusu tiba za asili
+  hazichukui nafasi ya uchunguzi, ushauri au matibabu ya
+  mtaalamu wa afya. Usisitishie dawa ulizoandikiwa bila ushauri.
+</div>
+
 </main>
 
 <footer>
@@ -263,66 +218,175 @@ const freeCategories = [
 ];
 
 const articles = [
+
   {
     id:1,
-    category:"Lishe Bora",
-    title:"Umuhimu wa kunywa maji",
-    text:"Maji husaidia mwili kufanya kazi zake za kawaida. Kunywa maji mara kwa mara kulingana na mahitaji ya mwili, hali ya hewa na shughuli zako."
+    category:"Afya ya Watoto",
+    title:"Lishe bora kwa watoto",
+    text:"Watoto wanahitaji chakula chenye virutubisho mbalimbali ili kukua vizuri. Wape milo yenye nafaka, kunde, mboga, matunda na vyakula vya protini. Watoto wachanga wanapaswa kufuata mwongozo wa lishe unaolingana na umri wao."
   },
+
   {
     id:2,
     category:"Afya ya Watoto",
-    title:"Lishe bora kwa watoto",
-    text:"Watoto wanahitaji mlo wenye makundi mbalimbali ya vyakula, ikiwemo nafaka, protini, mboga na matunda. Watoto wadogo wanapokuwa wagonjwa, hakikisha wanapata maji na huduma ya afya inapohitajika."
+    title:"Mtoto anapoharisha",
+    text:"Kuharisha kunaweza kusababisha upungufu wa maji mwilini. Mpe mtoto ORS iliyotengenezwa kwa kufuata maelekezo ya pakiti na endelea kumpa chakula. Tafuta huduma ya afya haraka ikiwa mtoto analegea, hawezi kunywa, anakojoa kidogo au ana damu kwenye kinyesi."
   },
+
   {
     id:3,
-    category:"Vidokezo vya Afya",
-    title:"Usafi wa mikono",
-    text:"Nawa mikono kwa maji safi na sabuni kabla ya kula, baada ya kutumia choo na baada ya kushika vitu vilivyochafuliwa."
+    category:"Afya ya Watoto",
+    title:"Dalili za hatari kwa mtoto",
+    text:"Mtoto mwenye shida ya kupumua, degedege, kushindwa kunywa au kunyonya, kulegea sana au kupoteza fahamu anahitaji huduma ya dharura."
   },
+
   {
     id:4,
-    category:"Dawa za Asili",
-    title:"Utangulizi wa tiba za asili",
-    text:"Tiba za asili hutumia mimea na bidhaa zinazotokana na asili. Mimea inaweza kuwa na viambato vinavyofanya kazi mwilini, hivyo matumizi yake yanahitaji uangalifu, kipimo sahihi na ushauri wa mtaalamu."
+    category:"Lishe Bora",
+    title:"Umuhimu wa lishe bora",
+    text:"Lishe bora husaidia mwili kupata nguvu, kukua na kufanya kazi zake. Kula vyakula vya aina mbalimbali kama nafaka, kunde, mboga, matunda na vyakula vyenye protini."
   },
+
   {
     id:5,
-    category:"Afya ya Wanawake",
-    title:"Elimu ya afya ya mwanamke",
-    text:"Afya ya mwanamke inajumuisha afya ya uzazi, lishe, afya ya hedhi na uchunguzi wa mara kwa mara. Dalili zisizo za kawaida zinahitaji tathmini ya mtaalamu wa afya."
+    category:"Lishe Bora",
+    title:"Umuhimu wa matunda na mboga",
+    text:"Matunda na mboga hutoa vitamini, madini na nyuzinyuzi. Kula aina mbalimbali kila siku na osha vizuri kwa maji safi kabla ya kula."
   },
+
   {
     id:6,
-    category:"Afya ya Mwanamume",
-    title:"Afya ya mwanamume",
-    text:"Lishe bora, mazoezi, usingizi wa kutosha na uchunguzi wa afya huchangia ustawi wa mwanamume."
+    category:"Lishe Bora",
+    title:"Tangawizi katika chakula",
+    text:"Tangawizi hutumika kama kiungo katika chakula na vinywaji. Inaweza kuongezwa kwa kiasi kinachofaa. Kwa baadhi ya watu inaweza kusababisha kiungulia, na inaweza kuingiliana na baadhi ya dawa."
   },
+
   {
     id:7,
-    category:"Ujauzito",
-    title:"Lishe wakati wa ujauzito",
-    text:"Mjamzito anahitaji lishe yenye virutubisho mbalimbali na kliniki ya ujauzito. Usitumie dawa au mimea wakati wa ujauzito bila ushauri wa mtaalamu."
+    category:"Vidokezo vya Afya",
+    title:"Usafi wa mikono",
+    text:"Nawa mikono kwa maji safi na sabuni kabla ya kula, kabla ya kuandaa chakula, baada ya kutumia choo na baada ya kumhudumia mtoto. Usafi wa mikono husaidia kupunguza kuenea kwa vijidudu."
   },
+
   {
     id:8,
-    category:"Vyakula na Vinywaji",
-    title:"Matunda na mboga",
-    text:"Matunda na mboga ni sehemu muhimu ya mlo wenye afya. Chagua aina mbalimbali na zioshe vizuri kabla ya kula."
+    category:"Vidokezo vya Afya",
+    title:"Umuhimu wa usingizi",
+    text:"Usingizi wa kutosha husaidia mwili kupumzika na kufanya kazi zake. Weka ratiba ya kulala na jitahidi kupunguza matumizi ya simu kabla ya kulala."
   },
+
   {
     id:9,
-    category:"Elimu ya Miti Dawa",
-    title:"Kutambua mimea tiba",
-    text:"Kabla ya kutumia mmea, hakikisha umetambuliwa kwa usahihi. Mimea inayofanana inaweza kuwa na viambato tofauti au kuwa na sumu."
+    category:"Vidokezo vya Afya",
+    title:"Matumizi salama ya tiba za asili",
+    text:"Mimea inaweza kuwa na viambato vinavyofanya kazi mwilini. Hakikisha mmea umetambuliwa kwa usahihi, usitumie kipimo kisichojulikana na usichanganye mimea mingi bila ushauri wa mtaalamu. Baadhi ya mimea inaweza kuingiliana na dawa za hospitali."
   },
+
   {
     id:10,
+    category:"Vidokezo vya Afya",
+    title:"Maji safi na salama",
+    text:"Tumia maji safi na salama kwa kunywa na kuandaa chakula. Ikiwa usalama wa maji haujulikani, yachemshe au tumia njia salama ya kuyatibu."
+  },
+
+  {
+    id:11,
+    category:"Dawa za Asili",
+    title:"Utangulizi wa dawa za asili",
+    text:"Dawa za asili ni bidhaa zinazotokana na mimea au vyanzo vya asili. Matumizi yake yanahitaji utambuzi sahihi wa mmea, maandalizi safi na uangalifu wa kipimo. Si kila mmea ni salama na si kila matumizi ya jadi yamethibitishwa kutibu ugonjwa."
+  },
+
+  {
+    id:12,
+    category:"Dawa za Asili",
+    title:"Jinsi ya kutumia mimea kwa usalama",
+    text:"Tumia mimea iliyotambuliwa kwa usahihi. Epuka mimea iliyoharibika, yenye ukungu au iliyokusanywa kwenye maeneo yenye uchafuzi. Usitumie mimea isiyojulikana na usiache dawa ulizoandikiwa na daktari bila ushauri."
+  },
+
+  {
+    id:13,
+    category:"Elimu ya Miti Dawa",
+    title:"Kutambua mmea tiba",
+    text:"Tambua jina la Kiswahili na jina la kisayansi la mmea ikiwa linapatikana. Angalia majani, maua, matunda na sehemu inayotumika. Mimea inayofanana inaweza kuwa na athari tofauti, hivyo usitumie mmea usiojulikana."
+  },
+
+  {
+    id:14,
+    category:"Elimu ya Miti Dawa",
+    title:"Sehemu mbalimbali za mimea",
+    text:"Katika matumizi ya jadi, sehemu zinazotumika zinaweza kuwa majani, mizizi, gome, maua au matunda. Sehemu tofauti za mmea zinaweza kuwa na viambato tofauti, hivyo utambuzi na matumizi sahihi ni muhimu."
+  },
+
+  {
+    id:15,
+    category:"Vyakula na Vinywaji",
+    title:"Vinywaji vyenye afya",
+    text:"Maji safi ni chaguo muhimu kwa mwili. Punguza vinywaji vyenye sukari nyingi. Vinywaji vya mimea havipaswi kuchukuliwa kuwa tiba ya ugonjwa bila ushahidi wa kutosha."
+  },
+
+  {
+    id:16,
+    category:"Vyakula na Vinywaji",
+    title:"Matumizi ya viungo vya chakula",
+    text:"Viungo kama tangawizi, mdalasini na manjano hutumika kuongeza ladha ya chakula. Tumia kwa kiasi kinachofaa na kuwa mwangalifu ikiwa una mzio au unatumia dawa za hospitali."
+  },
+
+  {
+    id:17,
+    category:"Afya ya Wanawake",
+    title:"Kudumisha afya ya mwanamke",
+    text:"Afya ya mwanamke inahusisha lishe, afya ya hedhi, afya ya uzazi na uchunguzi wa mara kwa mara. Maumivu makali ya hedhi, kutokwa damu kusiko kawaida au dalili zinazoendelea zinahitaji tathmini ya mtaalamu."
+  },
+
+  {
+    id:18,
+    category:"Afya ya Wanawake",
+    title:"Tahadhari kuhusu mimea wakati wa ujauzito",
+    text:"Si mimea yote ni salama wakati wa ujauzito. Baadhi inaweza kuathiri mama au mtoto. Mjamzito asitumie dawa za asili au mchanganyiko wa mimea bila ushauri wa mtaalamu wa afya."
+  },
+
+  {
+    id:19,
+    category:"Afya ya Mwanamume",
+    title:"Kudumisha afya ya mwanamume",
+    text:"Lishe bora, mazoezi yanayofaa, usingizi wa kutosha na kuepuka tumbaku huchangia afya. Maumivu wakati wa kukojoa, damu kwenye mkojo au maumivu makali yanahitaji uchunguzi wa afya."
+  },
+
+  {
+    id:20,
+    category:"Afya ya Mwanamume",
+    title:"Afya ya mfumo wa uzazi",
+    text:"Mabadiliko katika mfumo wa uzazi yanapaswa kuchunguzwa na mtaalamu wa afya. Epuka kutumia dawa au mitishamba isiyojulikana kwa ajili ya kuongeza nguvu za kiume bila kujua usalama wake."
+  },
+
+  {
+    id:21,
+    category:"Ujauzito",
+    title:"Lishe wakati wa ujauzito",
+    text:"Mjamzito anahitaji lishe yenye makundi mbalimbali ya vyakula na kuhudhuria kliniki ya wajawazito. Fuata ushauri wa mtaalamu kuhusu virutubisho na dawa zinazofaa."
+  },
+
+  {
+    id:22,
+    category:"Ujauzito",
+    title:"Tahadhari za matumizi ya dawa",
+    text:"Wakati wa ujauzito, dawa za hospitali, dawa za dukani na dawa za asili zinapaswa kutumika kwa ushauri wa mtaalamu. Usitumie mchanganyiko wa mimea bila kujua athari zake."
+  },
+
+  {
+    id:23,
     category:"Video za Afya",
     title:"Video za elimu ya afya",
-    text:"Sehemu hii itakuwa na video za elimu ya afya na tiba za asili. Video zitaongezwa baada ya kuunganishwa na mfumo wa video."
+    text:"Sehemu hii itakuwa na video za elimu ya afya, lishe na matumizi salama ya tiba za asili. Video zitaongezwa baada ya kuunganishwa na mfumo wa video."
+  },
+
+  {
+    id:24,
+    category:"Video za Afya",
+    title:"Video za lishe bora",
+    text:"Sehemu hii itakuwa na video zinazoeleza makundi ya vyakula, maandalizi ya mlo wenye afya na umuhimu wa lishe bora."
   }
+
 ];
 
 const secrets = [
@@ -339,24 +403,28 @@ const secrets = [
 ];
 
 function renderCategories(){
-  const grid=document.getElementById("categoryGrid");
-  grid.innerHTML=categories.map(c=>`
-    <button class="category-card"
-      onclick="openCategory('${c.name}')">
-      <span>${c.icon}</span>
-      <strong>${c.name}</strong>
-    </button>
-  `).join("");
+  document.getElementById("categoryGrid").innerHTML=
+    categories.map(c=>`
+      <button class="category-card"
+        onclick="openCategory('${c.name}')">
+        <span>${c.icon}</span>
+        <strong>${c.name}</strong>
+      </button>
+    `).join("");
 }
 
 function hideAll(){
-  ["homeSection","contentSection","premiumSection",
-   "secretsSection","offlineSection","searchSection"]
-  .forEach(id=>document.getElementById(id).classList.add("hidden"));
+  [
+    "homeSection","contentSection","premiumSection",
+    "secretsSection","offlineSection","searchSection"
+  ].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
 }
 
 function setActive(btn){
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("nav button")
+    .forEach(b=>b.classList.remove("active"));
   if(btn)btn.classList.add("active");
 }
 
@@ -364,6 +432,8 @@ function showHome(btn){
   hideAll();
   document.getElementById("homeSection").classList.remove("hidden");
   setActive(btn);
+  document.getElementById("premiumTitle").textContent=
+    "Vifurushi vya Premium";
 }
 
 function showCategories(btn){
@@ -394,7 +464,7 @@ function openCategory(name){
   if(!freeCategories.includes(name)){
     hideAll();
     document.getElementById("premiumSection").classList.remove("hidden");
-    document.querySelector("#premiumSection h2").textContent=
+    document.getElementById("premiumTitle").textContent=
       "🔒 "+name+" – Premium";
     return;
   }
@@ -404,9 +474,11 @@ function openCategory(name){
   document.getElementById("contentTitle").textContent=name;
 
   const list=articles.filter(a=>a.category===name);
+
   document.getElementById("contentList").innerHTML=
-    list.length ? list.map(articleHTML).join("") :
-    "<p>Makualisho ya kundi hili yanaendelea kuandaliwa.</p>";
+    list.length
+      ? list.map(articleHTML).join("")
+      : "<p>Makualisho ya kundi hili yanaendelea kuandaliwa.</p>";
 }
 
 function articleHTML(a){
@@ -422,43 +494,63 @@ function articleHTML(a){
 }
 
 function saveOffline(id){
-  const saved=JSON.parse(localStorage.getItem("offlineArticles")||"[]");
+  const saved=JSON.parse(
+    localStorage.getItem("offlineArticles")||"[]"
+  );
+
   if(!saved.includes(id))saved.push(id);
-  localStorage.setItem("offlineArticles",JSON.stringify(saved));
+
+  localStorage.setItem(
+    "offlineArticles",
+    JSON.stringify(saved)
+  );
+
   alert("Makala imehifadhiwa kwenye simu yako.");
 }
 
 function renderOffline(){
-  const saved=JSON.parse(localStorage.getItem("offlineArticles")||"[]");
+  const saved=JSON.parse(
+    localStorage.getItem("offlineArticles")||"[]"
+  );
+
   const list=articles.filter(a=>saved.includes(a.id));
+
   document.getElementById("offlineList").innerHTML=
-    list.length ? list.map(articleHTML).join("") :
-    "<p>Hujahifadhi makala yoyote bado.</p>";
+    list.length
+      ? list.map(articleHTML).join("")
+      : "<p>Hujahifadhi makala yoyote bado.</p>";
 }
 
 function renderSecrets(){
-  document.getElementById("secretList").innerHTML=secrets.map(s=>`
-    <div class="article locked">
-      <h3>🔒 ${s.title}</h3>
-      <p>${s.description}</p>
-      <div class="price">TSh 2,000</div>
-      <button class="action gold" onclick="secretPaymentNotice()">
-        Nunua Makala
-      </button>
-    </div>
-  `).join("");
+  document.getElementById("secretList").innerHTML=
+    secrets.map(s=>`
+      <div class="article locked">
+        <h3>🔒 ${s.title}</h3>
+        <p>${s.description}</p>
+        <div class="price">TSh 2,000</div>
+        <button class="action gold" onclick="secretPaymentNotice()">
+          Nunua Makala
+        </button>
+      </div>
+    `).join("");
 }
 
 function secretPaymentNotice(){
-  alert("Malipo ya makala za Siri Zilizofichwa bado hayajaunganishwa. Makala haijafunguliwa wala kununuliwa.");
+  alert(
+    "Malipo ya makala za Siri Zilizofichwa bado hayajaunganishwa. Makala haijafunguliwa wala kununuliwa."
+  );
 }
 
 function paymentNotice(){
-  alert("Mfumo wa malipo ya Premium bado haujaunganishwa. Usajili haujaanzishwa.");
+  alert(
+    "Mfumo wa malipo ya Premium bado haujaunganishwa. Usajili haujaanzishwa."
+  );
 }
 
 function searchArticles(){
-  const q=document.getElementById("searchInput").value.toLowerCase().trim();
+  const q=document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
   if(!q){
     document.getElementById("searchSection").classList.add("hidden");
     document.getElementById("homeSection").classList.remove("hidden");
@@ -475,16 +567,23 @@ function searchArticles(){
   );
 
   document.getElementById("searchResults").innerHTML=
-    results.length ? results.map(a=>{
-      if(freeCategories.includes(a.category))return articleHTML(a);
-      return `
-        <div class="article locked">
-          <h3>🔒 ${a.title}</h3>
-          <p>${a.category} – Makala hii inahitaji Premium.</p>
-          <button class="action" onclick="showPremium()">Fungua Premium</button>
-        </div>`;
-    }).join("") :
-    "<p>Hakuna makala iliyopatikana.</p>";
+    results.length
+      ? results.map(a=>{
+          if(freeCategories.includes(a.category)){
+            return articleHTML(a);
+          }
+
+          return `
+            <div class="article locked">
+              <h3>🔒 ${a.title}</h3>
+              <p>${a.category} – Makala hii inahitaji Premium.</p>
+              <button class="action" onclick="showPremium()">
+                Fungua Premium
+              </button>
+            </div>
+          `;
+        }).join("")
+      : "<p>Hakuna makala iliyopatikana.</p>";
 }
 
 renderCategories();
