@@ -75,8 +75,49 @@ function getAuthValues(){const email=document.getElementById('authEmail').value.
 async function signUpUser(){const values=getAuthValues();if(!values)return;const fullName=document.getElementById('authName').value.trim();if(!fullName){alert('Tafadhali andika jina kamili.');return}const {data,error}=await supabaseClient.auth.signUp({email:values.email,password:values.password,options:{data:{full_name:fullName}}});if(error){alert('Usajili haukufanikiwa: '+error.message);return}if(data.session){alert('Akaunti imeundwa na umeingia.')}else{alert('Usajili umetumwa. Angalia email yako kwa uthibitisho.')}await refreshAuthUI()}
 async function signInUser(){const values=getAuthValues();if(!values)return;const {error}=await supabaseClient.auth.signInWithPassword({email:values.email,password:values.password});if(error){alert('Kuingia hakukufanikiwa: '+error.message);return}alert('Umeingia kwenye akaunti yako.');await refreshAuthUI()}
 async function signOutUser(){const {error}=await supabaseClient.auth.signOut();if(error){alert('Imeshindikana kutoka: '+error.message);return}alert('Umetoka kwenye akaunti.');await refreshAuthUI()}
-async function refreshAuthUI(){const {data,error}=await supabaseClient.auth.getSession();if(error){console.error(error);return}const user=data.session?.user;const status=document.getElementById('authStatus');const fields=document.getElementById('authFields');const signOut=document.getElementById('signOutButton');if(user){status.textContent='Umeingia kama: '+user.email;fields.classList.add('hidden');signOut.classList.remove('hidden')}else{status.textContent='Ingiza email na password ili kujisajili au kuingia.';fields.classList.remove('hidden');signOut.classList.add('hidden')}}
-supabaseClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user;const status=document.getElementById('authStatus');const fields=document.getElementById('authFields');const signOut=document.getElementById('signOutButton');if(!status||!fields||!signOut)return;if(user){status.textContent='Umeingia kama: '+user.email;fields.classList.add('hidden');signOut.classList.remove('hidden')}else{status.textContent='Ingiza email na password ili kujisajili au kuingia.';fields.classList.remove('hidden');signOut.classList.add('hidden')}});
+
+/* Husoma jina la mteja kutoka public.profiles kwa ID ya akaunti yake. */
+async function getProfileDisplayName(user){
+  if(!user)return '';
+  const {data,error}=await supabaseClient.from('profiles').select('full_name').eq('id',user.id).maybeSingle();
+  if(error)console.warn('Profile fetch:',error.message);
+  const profileName=data?.full_name?.trim();
+  const metadataName=user.user_metadata?.full_name?.trim();
+  return profileName||metadataName||'Mteja';
+}
+function updateAuthDisplay(user,displayName){
+  const status=document.getElementById('authStatus');
+  const fields=document.getElementById('authFields');
+  const signOut=document.getElementById('signOutButton');
+  if(!status||!fields||!signOut)return;
+  if(user){
+    status.textContent='Karibu, '+(displayName||'Mteja')+'!';
+    fields.classList.add('hidden');
+    signOut.classList.remove('hidden');
+  }else{
+    status.textContent='Ingiza email na password ili kujisajili au kuingia.';
+    fields.classList.remove('hidden');
+    signOut.classList.add('hidden');
+  }
+}
+async function refreshAuthUI(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error){console.error(error);return}
+  const user=data.session?.user;
+  if(user){
+    updateAuthDisplay(user,'...');
+    const name=await getProfileDisplayName(user);
+    updateAuthDisplay(user,name);
+  }else{
+    updateAuthDisplay(null,'');
+  }
+}
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  const user=session?.user;
+  updateAuthDisplay(user,user?.user_metadata?.full_name||'...');
+  /* Kuahirisha profile query hadi auth callback imalize. */
+  if(user)setTimeout(()=>{getProfileDisplayName(user).then(name=>updateAuthDisplay(user,name)).catch(console.error)},0);
+});
 const packageRows=[['Premium – Mwezi 1','TSh 3,000'],['Premium – Miezi 3','TSh 5,000'],['Premium – Miezi 6','TSh 9,000'],['Premium – Miezi 12','TSh 17,000']];document.getElementById('premiumPackages').innerHTML=packageRows.map(p=>`<div class="panel"><h3>${p[0]}</h3><div class="price">${p[1]}</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>`).join('');
 renderCategories();renderSecrets();refreshAuthUI();
 </script>
