@@ -1,308 +1,83 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071744">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071744">
 <title>DR. ILAKOZE AFYA</title>
 <style>
-:root{--blue:#071744;--blue2:#123b70;--gold:#d9a928;--red:#c92d3b;--bg:#11151b;--card:#20242a;--line:#383e47;--white:#f5f7fa;--muted:#b9c3ce}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--blue),#102c65);padding:25px 18px 28px;border-bottom:5px solid var(--gold)}
-.brand{font-size:25px;font-weight:900}.brand span{color:var(--gold)}
-header p{margin:8px 0 18px;font-size:17px}
-.search{width:100%;padding:15px;border:0;border-radius:13px;background:#292d33;color:white;font-size:16px}
-nav{display:flex;gap:8px;padding:18px;overflow-x:auto}
-nav button{flex-shrink:0;border:0;border-radius:12px;padding:14px 16px;background:#44484e;color:white;font-weight:bold}
-nav button.active{background:var(--blue2)}
-main{padding:0 18px 35px}
-h2{font-size:22px;color:#c7e6ff}
-.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.category-card{min-height:108px;background:var(--card);border:1px solid var(--line);border-radius:17px;color:#c9e5ff;padding:15px 8px;font-size:16px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.category-card span{font-size:27px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:15px 0}
-.panel h3{margin-top:0;color:#c7e6ff}
-.article{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
-.article h3{margin:0 0 8px;color:#d5eaff}
-.article p{color:var(--muted);line-height:1.6}
-button.action{border:0;border-radius:10px;padding:12px 15px;background:var(--blue2);color:white;font-weight:bold;margin:5px 5px 5px 0}
-button.gold{background:var(--gold);color:#111}button.red{background:var(--red)}
-.price{color:var(--gold);font-size:23px;font-weight:900}
-.locked{border:1px solid #755f2b;background:#29251b}
-.hidden{display:none!important}
-.notice{background:#29251b;border:1px solid #755f2b;border-radius:12px;padding:13px;color:#f4df9b;font-size:13px;line-height:1.6;margin:14px 0}
-footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.5}
-.small{font-size:13px;color:var(--muted)}
-.auth-input{display:block;width:100%;margin:10px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#292d33;color:white;font-size:16px}
-@media(max-width:420px){.brand{font-size:22px}.category-card{font-size:14px}}
+:root{--blue:#071744;--blue2:#123b70;--gold:#d9a928;--red:#c92d3b;--bg:#11151b;--card:#20242a;--line:#383e47;--white:#f5f7fa;--muted:#b9c3ce}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}header{background:linear-gradient(120deg,var(--blue),#102c65);padding:25px 18px 28px;border-bottom:5px solid var(--gold)}.brand{font-size:25px;font-weight:900}.brand span{color:var(--gold)}header p{margin:8px 0 18px;font-size:17px}.search{width:100%;padding:15px;border:0;border-radius:13px;background:#292d33;color:white;font-size:16px}nav{display:flex;gap:8px;padding:18px;overflow-x:auto}nav button{flex-shrink:0;border:0;border-radius:12px;padding:14px 16px;background:#44484e;color:white;font-weight:bold}nav button.active{background:var(--blue2)}main{padding:0 18px 35px}h2{font-size:22px;color:#c7e6ff}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.category-card{min-height:108px;background:var(--card);border:1px solid var(--line);border-radius:17px;color:#c9e5ff;padding:15px 8px;font-size:16px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.category-card span{font-size:27px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:15px 0}.panel h3{margin-top:0;color:#c7e6ff}.article{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}.article h3{margin:0 0 8px;color:#d5eaff}.article p{color:var(--muted);line-height:1.6}button.action{border:0;border-radius:10px;padding:12px 15px;background:var(--blue2);color:white;font-weight:bold;margin:5px 5px 5px 0}button.gold{background:var(--gold);color:#111}button.red{background:var(--red)}.price{color:var(--gold);font-size:23px;font-weight:900}.locked{border:1px solid #755f2b;background:#29251b}.hidden{display:none!important}.notice{background:#29251b;border:1px solid #755f2b;border-radius:12px;padding:13px;color:#f4df9b;font-size:13px;line-height:1.6;margin:14px 0}footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.5}.small{font-size:13px;color:var(--muted)}.auth-input{display:block;width:100%;margin:10px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#292d33;color:white;font-size:16px}@media(max-width:420px){.brand{font-size:22px}.category-card{font-size:14px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">DR. ILAKOZE <span>AFYA</span></div>
-  <p>Elimu ya Afya, Tiba Asili, kwa Afya ya Kudunu</p>
-  <input class="search" id="searchInput" placeholder="Tafuta makala..." oninput="searchArticles()">
-</header>
-<nav>
-  <button class="active" onclick="showHome(this)">Nyumbani</button>
-  <button onclick="showCategories(this)">Makundi</button>
-  <button onclick="showPremium(this)">Premium</button>
-  <button onclick="showAccount(this)">Akaunti</button>
-  <button onclick="showSecrets(this)">🔐 Siri Zilizofichwa</button>
-  <button onclick="showOffline(this)">Offline</button>
-</nav>
+<header><div class="brand">DR. ILAKOZE <span>AFYA</span></div><p>Elimu ya Afya, Tiba Asili, kwa Afya ya Kudumu</p><input class="search" id="searchInput" placeholder="Tafuta makala..." oninput="searchArticles()"></header>
+<nav><button class="active" onclick="showHome(this)">Nyumbani</button><button onclick="showCategories(this)">Makundi</button><button onclick="showPremium(this)">Premium</button><button onclick="showAccount(this)">Akaunti</button><button onclick="showSecrets(this)">🔐 Siri Zilizofichwa</button><button onclick="showOffline(this)">Offline</button></nav>
 <main>
-<div id="accountSection" class="hidden">
-  <h2>Akaunti ya Mtumiaji</h2>
-  <div class="panel">
-    <p id="authStatus">Ingiza email na password ili kujisajili au kuingia.</p>
-    <div id="authFields">
-<label for="authName">Jina kamili</label>
-<input class="auth-input" id="authName" type="text" placeholder="Andika jina lako">
-      <label for="authEmail">Email</label>
-      <input class="auth-input" id="authEmail" type="email" placeholder="Email yako" autocomplete="email">
-      <label for="authPassword">Password (angalau herufi 6)</label>
-      <input class="auth-input" id="authPassword" type="password" placeholder="Password" minlength="6" autocomplete="current-password">
-      <button class="action gold" onclick="signUpUser()">Jisajili</button>
-      <button class="action" onclick="signInUser()">Ingia</button>
-    </div>
-    <button id="signOutButton" class="action red hidden" onclick="signOutUser()">Toka kwenye Akaunti</button>
-  </div>
-  <div class="notice">Usishiriki password yako na mtu mwingine. Akaunti hii ni ya majaribio; Premium na Siri Zilizofichwa bado hazijafunguliwa kwa malipo halisi.</div>
-</div>
-
-<div id="homeSection">
-  <h2>Makundi ya Afya</h2>
-  <div class="category-grid" id="categoryGrid"></div>
-</div>
-<div id="contentSection" class="hidden">
-  <button class="action" onclick="showCategories()">← Rudi kwenye makundi</button>
-  <h2 id="contentTitle"></h2>
-  <div id="contentList"></div>
-</div>
-<div id="premiumSection" class="hidden">
-  <h2 id="premiumTitle">Vifurushi vya Premium</h2>
-  <div class="notice">Makundi mengi yanahitaji usajili wa Premium. Makundi ya bure ni Afya ya Watoto, Lishe Bora na Vidokezo vya Afya.</div>
-  <div class="panel"><h3>Premium – Mwezi 1</h3><div class="price">TSh 3,000</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>
-  <div class="panel"><h3>Premium – Miezi 3</h3><div class="price">TSh 5,000</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>
-  <div class="panel"><h3>Premium – Miezi 6</h3><div class="price">TSh 9,000</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>
-  <div class="panel"><h3>Premium – Miezi 12</h3><div class="price">TSh 17,000</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>
-  <div class="notice">Malipo ya Premium bado hayajaunganishwa na mfumo wa malipo.</div>
-</div>
-<div id="secretsSection" class="hidden">
-  <h2>🔐 Siri Zilizofichwa</h2>
-  <p class="small">Makala hizi hununuliwa moja moja. Usajili wa Premium hauzifunui.</p>
-  <div id="secretList"></div>
-</div>
-<div id="offlineSection" class="hidden">
-  <h2>Makala Zilizohifadhiwa Offline</h2>
-  <div id="offlineList"></div>
-</div>
-<div id="searchSection" class="hidden">
-  <h2>Matokeo ya Utafutaji</h2>
-  <div id="searchResults"></div>
-</div>
-<div class="notice"><strong>Taarifa muhimu:</strong> App hii ni kwa ajili ya elimu ya afya. Taarifa kuhusu tiba za asili, Hali ikizidi tafadhali wasiliana na Daktari wako au fika Hospital kwa Matibabu zaidi </div>
-</main>
-<footer><strong>DR. ILAKOZE AFYA</strong><br>Elimu ya afya kwa jamii<br>© 2026 DR. ILAKOZE AFYA</footer>
-
-<!-- Supabase browser SDK. Use only the project's Publishable key in this public website. -->
+<div id="accountSection" class="hidden"><h2>Akaunti ya Mtumiaji</h2><div class="panel"><p id="authStatus">Ingiza email na password ili kujisajili au kuingia.</p><div id="authFields"><label for="authName">Jina kamili</label><input class="auth-input" id="authName" type="text" placeholder="Andika jina lako" autocomplete="name"><label for="authEmail">Email</label><input class="auth-input" id="authEmail" type="email" placeholder="Email yako" autocomplete="email"><label for="authPassword">Password (angalau herufi 6)</label><input class="auth-input" id="authPassword" type="password" placeholder="Password" minlength="6" autocomplete="current-password"><button class="action gold" onclick="signUpUser()">Jisajili</button><button class="action" onclick="signInUser()">Ingia</button></div><button id="signOutButton" class="action red hidden" onclick="signOutUser()">Toka kwenye Akaunti</button></div><div class="notice">Usishiriki password yako na mtu mwingine. Akaunti hii ni ya majaribio; Premium na Siri Zilizofichwa bado hazijafunguliwa kwa malipo halisi.</div></div>
+<div id="homeSection"><h2>Makundi ya Afya</h2><div class="category-grid" id="categoryGrid"></div></div>
+<div id="contentSection" class="hidden"><button class="action" onclick="showCategories()">← Rudi kwenye makundi</button><h2 id="contentTitle"></h2><div id="contentList"></div></div>
+<div id="premiumSection" class="hidden"><h2 id="premiumTitle">Vifurushi vya Premium</h2><div class="notice">Makundi mengi yanahitaji usajili wa Premium. Makundi ya bure ni Afya ya Watoto, Lishe Bora na Vidokezo vya Afya.</div><div id="premiumPackages"></div><div class="notice">Malipo ya Premium bado hayajaunganishwa na mfumo wa malipo.</div></div>
+<div id="secretsSection" class="hidden"><h2>🔐 Siri Zilizofichwa</h2><p class="small">Makala hizi hununuliwa moja moja. Usajili wa Premium hauzifunui.</p><div id="secretList"></div></div>
+<div id="offlineSection" class="hidden"><h2>Makala Zilizohifadhiwa Offline</h2><div id="offlineList"></div></div>
+<div id="searchSection" class="hidden"><h2>Matokeo ya Utafutaji</h2><div id="searchResults"></div></div>
+<div class="notice"><strong>Taarifa muhimu:</strong> App hii ni kwa ajili ya elimu ya afya. Tiba za asili zinaweza kuwa na madhara au kuingiliana na dawa. Dalili zikizidi, wasiliana na mtaalamu wa afya au nenda hospitalini.</div>
+</main><footer><strong>DR. ILAKOZE AFYA</strong><br>Elimu ya afya kwa jamii<br>© 2026 DR. ILAKOZE AFYA</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://mekciwfyenmbgizbsofa.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2GqaQcUXh8kbrt8WnCNXJA_XA7RS7me";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-const categories = [
-  {name:"Afya ya Wanawake",icon:"👩"},
-  {name:"Afya ya Mwanamume",icon:"👨"},
-  {name:"Afya ya Watoto",icon:"👶"},
-  {name:"Lishe Bora",icon:"🥗"},
-  {name:"Dawa za Asili",icon:"🌿"},
-  {name:"Ujauzito",icon:"🤰"},
-  {name:"Vyakula na Vinywaji",icon:"🍎"},
-  {name:"Video za Afya",icon:"🎥"},
-  {name:"Elimu ya Miti Dawa",icon:"🌱"},
-  {name:"Vidokezo vya Afya",icon:"🩺"}
-];
-const freeCategories = ["Afya ya Watoto","Lishe Bora","Vidokezo vya Afya"];
-const articles = [
-{id:1,category:"Afya ya Watoto",title:"Lishe bora kwa watoto",text:"Watoto wanahitaji chakula chenye virutubisho mbalimbali ili kukua vizuri. Wape milo yenye nafaka, kunde, mboga, matunda na vyakula vya protini. Watoto wachanga wanapaswa kufuata mwongozo wa lishe unaolingana na umri wao."},
-{id:2,category:"Afya ya Watoto",title:"Mtoto anapoharisha",text:"Kuharisha kunaweza kusababisha upungufu wa maji mwilini. Mpe mtoto ORS iliyotengenezwa kwa kufuata maelekezo ya pakiti na endelea kumpa chakula. Tafuta huduma ya afya haraka ikiwa mtoto analegea, hawezi kunywa, anakojoa kidogo au ana damu kwenye kinyesi."},
-{id:3,category:"Afya ya Watoto",title:"Dalili za hatari kwa mtoto",text:"Mtoto mwenye shida ya kupumua, degedege, kushindwa kunywa au kunyonya, kulegea sana au kupoteza fahamu anahitaji huduma ya dharura."},
-{id:4,category:"Lishe Bora",title:"Umuhimu wa lishe bora",text:"Lishe bora husaidia mwili kupata nguvu, kukua na kufanya kazi zake. Kula vyakula vya aina mbalimbali kama nafaka, kunde, mboga, matunda na vyakula vyenye protini."},
-{id:5,category:"Lishe Bora",title:"Umuhimu wa matunda na mboga",text:"Matunda na mboga hutoa vitamini, madini na nyuzinyuzi. Kula aina mbalimbali kila siku na osha vizuri kwa maji safi kabla ya kula."},
-{id:6,category:"Lishe Bora",title:"Tangawizi katika chakula",text:"Tangawizi hutumika kama kiungo katika chakula na vinywaji. Inaweza kuongezwa kwa kiasi kinachofaa. Kwa baadhi ya watu inaweza kusababisha kiungulia, na inaweza kuingiliana na baadhi ya dawa."},
-{id:7,category:"Vidokezo vya Afya",title:"Usafi wa mikono",text:"Nawa mikono kwa maji safi na sabuni kabla ya kula, kabla ya kuandaa chakula, baada ya kutumia choo na baada ya kumhudumia mtoto. Usafi wa mikono husaidia kupunguza kuenea kwa vijidudu."},
-{id:8,category:"Vidokezo vya Afya",title:"Umuhimu wa usingizi",text:"Usingizi wa kutosha husaidia mwili kupumzika na kufanya kazi zake. Weka ratiba ya kulala na jitahidi kupunguza matumizi ya simu kabla ya kulala."},
-{id:9,category:"Vidokezo vya Afya",title:"Matumizi salama ya tiba za asili",text:"Mimea inaweza kuwa na viambato vinavyofanya kazi mwilini. Hakikisha mmea umetambuliwa kwa usahihi, usitumie kipimo kisichojulikana na usichanganye mimea mingi bila ushauri wa mtaalamu. Baadhi ya mimea inaweza kuingiliana na dawa za hospitali."},
-{id:10,category:"Vidokezo vya Afya",title:"Maji safi na salama",text:"Tumia maji safi na salama kwa kunywa na kuandaa chakula. Ikiwa usalama wa maji haujulikani, yachemshe au tumia njia salama ya kuyatibu."},
-{id:11,category:"Dawa za Asili",title:"Utangulizi wa dawa za asili",text:"Dawa za asili ni bidhaa zinazotokana na mimea au vyanzo vya asili. Matumizi yake yanahitaji utambuzi sahihi wa mmea, maandalizi safi na uangalifu wa kipimo. Si kila mmea ni salama na si kila matumizi ya jadi yamethibitishwa kutibu ugonjwa."},
-{id:12,category:"Dawa za Asili",title:"Jinsi ya kutumia mimea kwa usalama",text:"Tumia mimea iliyotambuliwa kwa usahihi. Epuka mimea iliyoharibika, yenye ukungu au iliyokusanywa kwenye maeneo yenye uchafuzi. Usitumie mimea isiyojulikana na usiache dawa ulizoandikiwa na daktari bila ushauri."},
-{id:13,category:"Elimu ya Miti Dawa",title:"Kutambua mmea tiba",text:"Tambua jina la Kiswahili na jina la kisayansi la mmea ikiwa linapatikana. Angalia majani, maua, matunda na sehemu inayotumika. Mimea inayofanana inaweza kuwa na athari tofauti, hivyo usitumie mmea usiojulikana."},
-{id:14,category:"Elimu ya Miti Dawa",title:"Sehemu mbalimbali za mimea",text:"Katika matumizi ya jadi, sehemu zinazotumika zinaweza kuwa majani, mizizi, gome, maua au matunda. Sehemu tofauti za mmea zinaweza kuwa na viambato tofauti, hivyo utambuzi na matumizi sahihi ni muhimu."},
-{id:15,category:"Vyakula na Vinywaji",title:"Vinywaji vyenye afya",text:"Maji safi ni chaguo muhimu kwa mwili. Punguza vinywaji vyenye sukari nyingi. Vinywaji vya mimea havipaswi kuchukuliwa kuwa tiba ya ugonjwa bila ushahidi wa kutosha."},
-{id:16,category:"Vyakula na Vinywaji",title:"Matumizi ya viungo vya chakula",text:"Viungo kama tangawizi, mdalasini na manjano hutumika kuongeza ladha ya chakula. Tumia kwa kiasi kinachofaa na kuwa mwangalifu ikiwa una mzio au unatumia dawa za hospitali."},
-{id:17,category:"Afya ya Wanawake",title:"Kudumisha afya ya mwanamke",text:"Afya ya mwanamke inahusisha lishe, afya ya hedhi, afya ya uzazi na uchunguzi wa mara kwa mara. Maumivu makali ya hedhi, kutokwa damu kusiko kawaida au dalili zinazoendelea zinahitaji tathmini ya mtaalamu."},
-{id:18,category:"Afya ya Wanawake",title:"Tahadhari kuhusu mimea wakati wa ujauzito",text:"Si mimea yote ni salama wakati wa ujauzito. Baadhi inaweza kuathiri mama au mtoto. Mjamzito asitumie dawa za asili au mchanganyiko wa mimea bila ushauri wa mtaalamu wa afya."},
-{id:19,category:"Afya ya Mwanamume",title:"Kudumisha afya ya mwanamume",text:"Lishe bora, mazoezi yanayofaa, usingizi wa kutosha na kuepuka tumbaku huchangia afya. Maumivu wakati wa kukojoa, damu kwenye mkojo au maumivu makali yanahitaji uchunguzi wa afya."},
-{id:20,category:"Afya ya Mwanamume",title:"Afya ya mfumo wa uzazi",text:"Mabadiliko katika mfumo wa uzazi yanapaswa kuchunguzwa na mtaalamu wa afya. Epuka kutumia dawa au mitishamba isiyojulikana kwa ajili ya kuongeza nguvu za kiume bila kujua usalama wake."},
-{id:21,category:"Ujauzito",title:"Lishe wakati wa ujauzito",text:"Mjamzito anahitaji lishe yenye makundi mbalimbali ya vyakula na kuhudhuria kliniki ya wajawazito. Fuata ushauri wa mtaalamu kuhusu virutubisho na dawa zinazofaa."},
-{id:22,category:"Ujauzito",title:"Tahadhari za matumizi ya dawa",text:"Wakati wa ujauzito, dawa za hospitali, dawa za dukani na dawa za asili zinapaswa kutumika kwa ushauri wa mtaalamu. Usitumie mchanganyiko wa mimea bila kujua athari zake."},
-{id:23,category:"Video za Afya",title:"Video za elimu ya afya",text:"Sehemu hii itakuwa na video za elimu ya afya, lishe na matumizi salama ya tiba za asili. Video zitaongezwa baada ya kuunganishwa na mfumo wa video."},
-{id:24,category:"Video za Afya",title:"Video za lishe bora",text:"Sehemu hii itakuwa na video zinazoeleza makundi ya vyakula, maandalizi ya mlo wenye afya na umuhimu wa lishe bora."}
-];
-const secrets=[
-{id:101,title:"Siri ya matumizi sahihi ya miti dawa",description:"Mambo ya kuzingatia kabla ya kutumia mimea tiba."},
-{id:102,title:"Mwongozo wa maandalizi ya mimea",description:"Elimu ya usafi, utambuzi na uhifadhi wa mimea."}
-];
-
-function renderCategories(){
-  document.getElementById("categoryGrid").innerHTML=categories.map(c=>`
-    <button class="category-card" onclick="openCategory('${c.name}')">
-      <span>${c.icon}</span><strong>${c.name}</strong>
-    </button>`).join("");
-}
-function hideAll(){
-  ["homeSection","contentSection","premiumSection","secretsSection","offlineSection","searchSection","accountSection"].forEach(id=>document.getElementById(id).classList.add("hidden"));
-}
-function setActive(btn){
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  if(btn)btn.classList.add("active");
-}
-function showHome(btn){
-  hideAll();document.getElementById("homeSection").classList.remove("hidden");setActive(btn);
-  document.getElementById("premiumTitle").textContent="Vifurushi vya Premium";
-}
-function showCategories(btn){showHome(btn);}
-function showPremium(btn){hideAll();document.getElementById("premiumSection").classList.remove("hidden");setActive(btn);}
-function showAccount(btn){
-  hideAll();document.getElementById("accountSection").classList.remove("hidden");setActive(btn);refreshAuthUI();
-}
-function showSecrets(btn){hideAll();document.getElementById("secretsSection").classList.remove("hidden");setActive(btn);renderSecrets();}
-function showOffline(btn){hideAll();document.getElementById("offlineSection").classList.remove("hidden");setActive(btn);renderOffline();}
-
-function openCategory(name){
-  if(!freeCategories.includes(name)){
-    hideAll();document.getElementById("premiumSection").classList.remove("hidden");
-    document.getElementById("premiumTitle").textContent="🔒 "+name+" – Premium";return;
-  }
-  hideAll();document.getElementById("contentSection").classList.remove("hidden");
-  document.getElementById("contentTitle").textContent=name;
-  const list=articles.filter(a=>a.category===name);
-  document.getElementById("contentList").innerHTML=list.length?list.map(articleHTML).join(""):"<p>Makualisho ya kundi hili yanaendelea kuandaliwa.</p>";
-}
-function articleHTML(a){
-  return `<div class="article"><h3>${a.title}</h3><p>${a.text}</p><button class="action" onclick="saveOffline(${a.id})">Hifadhi Offline</button></div>`;
-}
-function saveOffline(id){
-  const saved=JSON.parse(localStorage.getItem("offlineArticles")||"[]");
-  if(!saved.includes(id))saved.push(id);
-  localStorage.setItem("offlineArticles",JSON.stringify(saved));
-  alert("Makala imehifadhiwa kwenye simu yako.");
-}
-function renderOffline(){
-  const saved=JSON.parse(localStorage.getItem("offlineArticles")||"[]");
-  const list=articles.filter(a=>saved.includes(a.id));
-  document.getElementById("offlineList").innerHTML=list.length?list.map(articleHTML).join(""):"<p>Hujahifadhi makala yoyote bado.</p>";
-}
-function renderSecrets(){
-  document.getElementById("secretList").innerHTML=secrets.map(s=>`
-    <div class="article locked"><h3>🔒 ${s.title}</h3><p>${s.description}</p>
-      <div class="price">TSh 2,000</div><button class="action gold" onclick="secretPaymentNotice()">Nunua Makala</button>
-    </div>`).join("");
-}
-function secretPaymentNotice(){alert("Malipo ya makala za Siri Zilizofichwa bado hayajaunganishwa. Makala haijafunguliwa wala kununuliwa.");}
-function paymentNotice(){alert("Mfumo wa malipo ya Premium bado haujaunganishwa. Usajili haujaanzishwa.");}
-function searchArticles(){
-  const q=document.getElementById("searchInput").value.toLowerCase().trim();
-  if(!q){document.getElementById("searchSection").classList.add("hidden");document.getElementById("homeSection").classList.remove("hidden");return;}
-  hideAll();document.getElementById("searchSection").classList.remove("hidden");
-  const results=articles.filter(a=>a.title.toLowerCase().includes(q)||a.category.toLowerCase().includes(q)||a.text.toLowerCase().includes(q));
-  document.getElementById("searchResults").innerHTML=results.length?results.map(a=>{
-    if(freeCategories.includes(a.category))return articleHTML(a);
-    return `<div class="article locked"><h3>🔒 ${a.title}</h3><p>${a.category} – Makala hii inahitaji Premium.</p><button class="action" onclick="showPremium()">Fungua Premium</button></div>`;
-  }).join(""):"<p>Hakuna makala iliyopatikana.</p>";
-}
-/* Supabase Auth: email/password sign-up, sign-in and sign-out */
-function getAuthValues(){
-  const email=document.getElementById("authEmail").value.trim();
-  const password=document.getElementById("authPassword").value;
-  if(!email||!password){alert("Tafadhali jaza email na password.");return null;}
-  if(password.length<6){alert("Password iwe na angalau herufi 6.");return null;}
-  return {email,password};
-}
-async function signUpUser(){
-  const values=getAuthValues();
-  if(!values)return;
-  const fullName=document.getElementById("authName").value.trim();
-  if(!fullName){
-    alert("Tafadhali andika jina kamili.");
-    return;
-  }
-  const {data,error}=await supabaseClient.auth.signUp({
-    email:values.email,
-    password:values.password,
-    options:{
-      data:{
-        full_name:fullName
-      }
-    }
-  });
-  if(error){
-    alert("Usajili haukufanikiwa: "+error.message);
-    return;
-  }
-  if(data.session){
-    alert("Akaunti imeundwa na umeingia.");
-  }else{
-    alert("Usajili umetumwa. Angalia email yako kwa uthibitisho.");
-  }
-  refreshAuthUI();
-  refreshAuthUI();
-}
-async function signInUser(){
-  const values=getAuthValues();if(!values)return;
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email:values.email,password:values.password});
-  if(error){alert("Kuingia hakukufanikiwa: "+error.message);return;}
-  alert("Umeingia kwenye akaunti yako.");
-  refreshAuthUI();
-}
-async function signOutUser(){
-  const {error}=await supabaseClient.auth.signOut();
-  if(error){alert("Imeshindikana kutoka: "+error.message);return;}
-  alert("Umetoka kwenye akaunti.");
-  refreshAuthUI();
-}
-async function refreshAuthUI(){
-  const {data}=await supabaseClient.auth.getSession();
-  const user=data.session?.user;
-  const status=document.getElementById("authStatus");
-  const fields=document.getElementById("authFields");
-  const signOut=document.getElementById("signOutButton");
-  if(user){
-    status.textContent="Umeingia kama: "+user.email;
-    fields.classList.add("hidden");signOut.classList.remove("hidden");
-  }else{
-    status.textContent="Ingiza email na password ili kujisajili au kuingia.";
-    fields.classList.remove("hidden");signOut.classList.add("hidden");
-  }
-}
-supabaseClient.auth.onAuthStateChange((_event, session)=>{
-  const user=session?.user;
-  const status=document.getElementById("authStatus");
-  const fields=document.getElementById("authFields");
-  const signOut=document.getElementById("signOutButton");
-  if(user){
-    status.textContent="Umeingia kama: "+user.email;
-    fields.classList.add("hidden");signOut.classList.remove("hidden");
-  }else{
-    status.textContent="Ingiza email na password ili kujisajili au kuingia.";
-    fields.classList.remove("hidden");signOut.classList.add("hidden");
-  }
-});
+'use strict';
+const SUPABASE_URL='https://mekciwfyenmbgizbsofa.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_2GqaQcUXh8kbrt8WnCNXJA_XA7RS7me';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const categories=[{name:'Afya ya Wanawake',icon:'👩'},{name:'Afya ya Mwanamume',icon:'👨'},{name:'Afya ya Watoto',icon:'👶'},{name:'Lishe Bora',icon:'🥗'},{name:'Dawa za Asili',icon:'🌿'},{name:'Ujauzito',icon:'🤰'},{name:'Vyakula na Vinywaji',icon:'🍎'},{name:'Video za Afya',icon:'🎥'},{name:'Elimu ya Miti Dawa',icon:'🌱'},{name:'Vidokezo vya Afya',icon:'🩺'}];
+const freeCategories=['Afya ya Watoto','Lishe Bora','Vidokezo vya Afya'];
+const articles=[
+{id:1,category:'Afya ya Watoto',title:'Lishe bora kwa watoto',text:'Watoto wanahitaji chakula chenye virutubisho mbalimbali ili kukua vizuri. Wape milo yenye nafaka, kunde, mboga, matunda na vyakula vya protini. Watoto wachanga wanapaswa kufuata mwongozo wa lishe unaolingana na umri wao.'},
+{id:2,category:'Afya ya Watoto',title:'Mtoto anapoharisha',text:'Kuharisha kunaweza kusababisha upungufu wa maji mwilini. Mpe mtoto ORS iliyotengenezwa kwa kufuata maelekezo ya pakiti na endelea kumpa chakula. Tafuta huduma ya afya haraka ikiwa mtoto analegea, hawezi kunywa, anakojoa kidogo au ana damu kwenye kinyesi.'},
+{id:3,category:'Afya ya Watoto',title:'Dalili za hatari kwa mtoto',text:'Mtoto mwenye shida ya kupumua, degedege, kushindwa kunywa au kunyonya, kulegea sana au kupoteza fahamu anahitaji huduma ya dharura.'},
+{id:4,category:'Lishe Bora',title:'Umuhimu wa lishe bora',text:'Lishe bora husaidia mwili kupata nguvu, kukua na kufanya kazi zake. Kula vyakula vya aina mbalimbali kama nafaka, kunde, mboga, matunda na vyakula vyenye protini.'},
+{id:5,category:'Lishe Bora',title:'Umuhimu wa matunda na mboga',text:'Matunda na mboga hutoa vitamini, madini na nyuzinyuzi. Kula aina mbalimbali kila siku na osha vizuri kwa maji safi kabla ya kula.'},
+{id:6,category:'Lishe Bora',title:'Tangawizi katika chakula',text:'Tangawizi hutumika kama kiungo katika chakula na vinywaji. Inaweza kuongezwa kwa kiasi kinachofaa. Kwa baadhi ya watu inaweza kusababisha kiungulia na inaweza kuingiliana na baadhi ya dawa.'},
+{id:7,category:'Vidokezo vya Afya',title:'Usafi wa mikono',text:'Nawa mikono kwa maji safi na sabuni kabla ya kula, kabla ya kuandaa chakula, baada ya kutumia choo na baada ya kumhudumia mtoto. Usafi wa mikono husaidia kupunguza kuenea kwa vijidudu.'},
+{id:8,category:'Vidokezo vya Afya',title:'Umuhimu wa usingizi',text:'Usingizi wa kutosha husaidia mwili kupumzika na kufanya kazi zake. Weka ratiba ya kulala na jitahidi kupunguza matumizi ya simu kabla ya kulala.'},
+{id:9,category:'Vidokezo vya Afya',title:'Matumizi salama ya tiba za asili',text:'Mimea inaweza kuwa na viambato vinavyofanya kazi mwilini. Hakikisha mmea umetambuliwa kwa usahihi, usitumie kipimo kisichojulikana na usichanganye mimea mingi bila ushauri wa mtaalamu. Baadhi ya mimea inaweza kuingiliana na dawa za hospitali.'},
+{id:10,category:'Vidokezo vya Afya',title:'Maji safi na salama',text:'Tumia maji safi na salama kwa kunywa na kuandaa chakula. Ikiwa usalama wa maji haujulikani, yachemshe au tumia njia salama ya kuyatibu.'},
+{id:11,category:'Dawa za Asili',title:'Utangulizi wa dawa za asili',text:'Dawa za asili ni bidhaa zinazotokana na mimea au vyanzo vya asili. Matumizi yake yanahitaji utambuzi sahihi wa mmea, maandalizi safi na uangalifu wa kipimo. Si kila mmea ni salama na si kila matumizi ya jadi yamethibitishwa kutibu ugonjwa.'},
+{id:12,category:'Dawa za Asili',title:'Jinsi ya kutumia mimea kwa usalama',text:'Tumia mimea iliyotambuliwa kwa usahihi. Epuka mimea iliyoharibika, yenye ukungu au iliyokusanywa kwenye maeneo yenye uchafuzi. Usitumie mimea isiyojulikana na usiache dawa ulizoandikiwa na daktari bila ushauri.'},
+{id:13,category:'Elimu ya Miti Dawa',title:'Kutambua mmea tiba',text:'Tambua jina la Kiswahili na jina la kisayansi la mmea ikiwa linapatikana. Angalia majani, maua, matunda na sehemu inayotumika. Mimea inayofanana inaweza kuwa na athari tofauti, hivyo usitumie mmea usiojulikana.'},
+{id:14,category:'Elimu ya Miti Dawa',title:'Sehemu mbalimbali za mimea',text:'Katika matumizi ya jadi, sehemu zinazotumika zinaweza kuwa majani, mizizi, gome, maua au matunda. Sehemu tofauti za mmea zinaweza kuwa na viambato tofauti, hivyo utambuzi na matumizi sahihi ni muhimu.'},
+{id:15,category:'Vyakula na Vinywaji',title:'Vinywaji vyenye afya',text:'Maji safi ni chaguo muhimu kwa mwili. Punguza vinywaji vyenye sukari nyingi. Vinywaji vya mimea havipaswi kuchukuliwa kuwa tiba ya ugonjwa bila ushahidi wa kutosha.'},
+{id:16,category:'Vyakula na Vinywaji',title:'Matumizi ya viungo vya chakula',text:'Viungo kama tangawizi, mdalasini na manjano hutumika kuongeza ladha ya chakula. Tumia kwa kiasi kinachofaa na kuwa mwangalifu ikiwa una mzio au unatumia dawa za hospitali.'},
+{id:17,category:'Afya ya Wanawake',title:'Kudumisha afya ya mwanamke',text:'Afya ya mwanamke inahusisha lishe, afya ya hedhi, afya ya uzazi na uchunguzi wa mara kwa mara. Maumivu makali ya hedhi, kutokwa damu kusiko kawaida au dalili zinazoendelea zinahitaji tathmini ya mtaalamu.'},
+{id:18,category:'Afya ya Wanawake',title:'Tahadhari kuhusu mimea wakati wa ujauzito',text:'Si mimea yote ni salama wakati wa ujauzito. Baadhi inaweza kuathiri mama au mtoto. Mjamzito asitumie dawa za asili au mchanganyiko wa mimea bila ushauri wa mtaalamu wa afya.'},
+{id:19,category:'Afya ya Mwanamume',title:'Kudumisha afya ya mwanamume',text:'Lishe bora, mazoezi yanayofaa, usingizi wa kutosha na kuepuka tumbaku huchangia afya. Maumivu wakati wa kukojoa, damu kwenye mkojo au maumivu makali yanahitaji uchunguzi wa afya.'},
+{id:20,category:'Afya ya Mwanamume',title:'Afya ya mfumo wa uzazi',text:'Mabadiliko katika mfumo wa uzazi yanapaswa kuchunguzwa na mtaalamu wa afya. Epuka kutumia dawa au mitishamba isiyojulikana kwa ajili ya kuongeza nguvu za kiume bila kujua usalama wake.'},
+{id:21,category:'Ujauzito',title:'Lishe wakati wa ujauzito',text:'Mjamzito anahitaji lishe yenye makundi mbalimbali ya vyakula na kuhudhuria kliniki ya wajawazito. Fuata ushauri wa mtaalamu kuhusu virutubisho na dawa zinazofaa.'},
+{id:22,category:'Ujauzito',title:'Tahadhari za matumizi ya dawa',text:'Wakati wa ujauzito, dawa za hospitali, dawa za dukani na dawa za asili zinapaswa kutumika kwa ushauri wa mtaalamu. Usitumie mchanganyiko wa mimea bila kujua athari zake.'},
+{id:23,category:'Video za Afya',title:'Video za elimu ya afya',text:'Sehemu hii itakuwa na video za elimu ya afya, lishe na matumizi salama ya tiba za asili. Video zitaongezwa baada ya kuunganishwa na mfumo wa video.'},
+{id:24,category:'Video za Afya',title:'Video za lishe bora',text:'Sehemu hii itakuwa na video zinazoeleza makundi ya vyakula, maandalizi ya mlo wenye afya na umuhimu wa lishe bora.'}];
+const secrets=[{id:101,title:'Siri ya matumizi sahihi ya miti dawa',description:'Mambo ya kuzingatia kabla ya kutumia mimea tiba.'},{id:102,title:'Mwongozo wa maandalizi ya mimea',description:'Elimu ya usafi, utambuzi na uhifadhi wa mimea.'}];
+function renderCategories(){document.getElementById('categoryGrid').innerHTML=categories.map(c=>`<button class="category-card" onclick="openCategory('${c.name}')"><span>${c.icon}</span><strong>${c.name}</strong></button>`).join('')}
+function hideAll(){['homeSection','contentSection','premiumSection','secretsSection','offlineSection','searchSection','accountSection'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function setActive(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function showHome(btn){hideAll();document.getElementById('homeSection').classList.remove('hidden');setActive(btn);document.getElementById('premiumTitle').textContent='Vifurushi vya Premium'}
+function showCategories(btn){showHome(btn)}
+function showPremium(btn){hideAll();document.getElementById('premiumSection').classList.remove('hidden');setActive(btn)}
+function showAccount(btn){hideAll();document.getElementById('accountSection').classList.remove('hidden');setActive(btn);refreshAuthUI()}
+function showSecrets(btn){hideAll();document.getElementById('secretsSection').classList.remove('hidden');setActive(btn);renderSecrets()}
+function showOffline(btn){hideAll();document.getElementById('offlineSection').classList.remove('hidden');setActive(btn);renderOffline()}
+function openCategory(name){if(!freeCategories.includes(name)){hideAll();document.getElementById('premiumSection').classList.remove('hidden');document.getElementById('premiumTitle').textContent='🔒 '+name+' – Premium';return}hideAll();document.getElementById('contentSection').classList.remove('hidden');document.getElementById('contentTitle').textContent=name;const list=articles.filter(a=>a.category===name);document.getElementById('contentList').innerHTML=list.length?list.map(articleHTML).join(''):'<p>Makala za kundi hili zinaendelea kuandaliwa.</p>'}
+function articleHTML(a){return `<div class="article"><h3>${a.title}</h3><p>${a.text}</p><button class="action" onclick="saveOffline(${a.id})">Hifadhi Offline</button></div>`}
+function saveOffline(id){const saved=JSON.parse(localStorage.getItem('offlineArticles')||'[]');if(!saved.includes(id))saved.push(id);localStorage.setItem('offlineArticles',JSON.stringify(saved));alert('Makala imehifadhiwa kwenye simu yako.')}
+function renderOffline(){const saved=JSON.parse(localStorage.getItem('offlineArticles')||'[]');const list=articles.filter(a=>saved.includes(a.id));document.getElementById('offlineList').innerHTML=list.length?list.map(articleHTML).join(''):'<p>Hujahifadhi makala yoyote bado.</p>'}
+function renderSecrets(){document.getElementById('secretList').innerHTML=secrets.map(s=>`<div class="article locked"><h3>🔒 ${s.title}</h3><p>${s.description}</p><div class="price">TSh 2,000</div><button class="action gold" onclick="secretPaymentNotice()">Nunua Makala</button></div>`).join('')}
+function secretPaymentNotice(){alert('Malipo ya makala za Siri Zilizofichwa bado hayajaunganishwa. Makala haijafunguliwa wala kununuliwa.')}
+function paymentNotice(){alert('Mfumo wa malipo ya Premium bado haujaunganishwa. Usajili haujaanzishwa.')}
+function searchArticles(){const q=document.getElementById('searchInput').value.toLowerCase().trim();if(!q){document.getElementById('searchSection').classList.add('hidden');document.getElementById('homeSection').classList.remove('hidden');return}hideAll();document.getElementById('searchSection').classList.remove('hidden');const results=articles.filter(a=>a.title.toLowerCase().includes(q)||a.category.toLowerCase().includes(q)||a.text.toLowerCase().includes(q));document.getElementById('searchResults').innerHTML=results.length?results.map(a=>freeCategories.includes(a.category)?articleHTML(a):`<div class="article locked"><h3>🔒 ${a.title}</h3><p>${a.category} – Makala hii inahitaji Premium.</p><button class="action" onclick="showPremium()">Fungua Premium</button></div>`).join(''):'<p>Hakuna makala iliyopatikana.</p>'}
+function getAuthValues(){const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;if(!email||!password){alert('Tafadhali jaza email na password.');return null}if(password.length<6){alert('Password iwe na angalau herufi 6.');return null}return {email,password}}
+async function signUpUser(){const values=getAuthValues();if(!values)return;const fullName=document.getElementById('authName').value.trim();if(!fullName){alert('Tafadhali andika jina kamili.');return}const {data,error}=await supabaseClient.auth.signUp({email:values.email,password:values.password,options:{data:{full_name:fullName}}});if(error){alert('Usajili haukufanikiwa: '+error.message);return}if(data.session){alert('Akaunti imeundwa na umeingia.')}else{alert('Usajili umetumwa. Angalia email yako kwa uthibitisho.')}await refreshAuthUI()}
+async function signInUser(){const values=getAuthValues();if(!values)return;const {error}=await supabaseClient.auth.signInWithPassword({email:values.email,password:values.password});if(error){alert('Kuingia hakukufanikiwa: '+error.message);return}alert('Umeingia kwenye akaunti yako.');await refreshAuthUI()}
+async function signOutUser(){const {error}=await supabaseClient.auth.signOut();if(error){alert('Imeshindikana kutoka: '+error.message);return}alert('Umetoka kwenye akaunti.');await refreshAuthUI()}
+async function refreshAuthUI(){const {data,error}=await supabaseClient.auth.getSession();if(error){console.error(error);return}const user=data.session?.user;const status=document.getElementById('authStatus');const fields=document.getElementById('authFields');const signOut=document.getElementById('signOutButton');if(user){status.textContent='Umeingia kama: '+user.email;fields.classList.add('hidden');signOut.classList.remove('hidden')}else{status.textContent='Ingiza email na password ili kujisajili au kuingia.';fields.classList.remove('hidden');signOut.classList.add('hidden')}}
+supabaseClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user;const status=document.getElementById('authStatus');const fields=document.getElementById('authFields');const signOut=document.getElementById('signOutButton');if(!status||!fields||!signOut)return;if(user){status.textContent='Umeingia kama: '+user.email;fields.classList.add('hidden');signOut.classList.remove('hidden')}else{status.textContent='Ingiza email na password ili kujisajili au kuingia.';fields.classList.remove('hidden');signOut.classList.add('hidden')}});
+const packageRows=[['Premium – Mwezi 1','TSh 3,000'],['Premium – Miezi 3','TSh 5,000'],['Premium – Miezi 6','TSh 9,000'],['Premium – Miezi 12','TSh 17,000']];document.getElementById('premiumPackages').innerHTML=packageRows.map(p=>`<div class="panel"><h3>${p[0]}</h3><div class="price">${p[1]}</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>`).join('');
 renderCategories();renderSecrets();refreshAuthUI();
 </script>
-</body>
-</html>
+</body></html>
