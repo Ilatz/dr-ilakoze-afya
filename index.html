@@ -28,7 +28,7 @@ footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.
 <body>
 <header><div class="brand">DR. ILAKOZE <span>AFYA</span></div><p>Elimu ya Afya, Tiba Asili, kwa Afya ya Kudumu</p><input class="search" id="searchInput" placeholder="Tafuta makala..." oninput="searchArticles()"></header>
 <nav>
-<button class="active" onclick="showHome(this)">Nyumbani</button><button onclick="showCategories(this)">Makundi</button><button onclick="showPremium(this)">Premium</button><button onclick="showAccount(this)">Akaunti</button><button onclick="showSecrets(this)">🔐 Siri Zilizofichwa</button><button onclick="showOffline(this)">Offline</button>
+<button class="active" onclick="showHome(this)">Nyumbani</button><button onclick="showCategories(this)">Makundi</button><button onclick="showPremium(this)">Premium</button><button onclick="showAccount(this)">Akaunti</button><button onclick="showSecrets(this)">🔐 Siri Zilizofichwa</button><button onclick="showOffline(this)">Offline</button><button onclick="showContact(this)">Wasiliana</button><button onclick="showChat(this)">Chat na Daktari</button><button onclick="showShop(this)">Duka la Dawa</button><button onclick="showAds(this)">Matangazo</button>
 </nav>
 <main>
 <div id="accountSection" class="hidden"><h2>Akaunti ya Mtumiaji</h2><div class="panel"><p id="authStatus">Ingiza email na password ili kujisajili au kuingia.</p>
@@ -40,6 +40,10 @@ footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.
 <div id="premiumSection" class="hidden"><h2>Vifurushi vya Premium</h2><div class="notice">Makundi mengi yanahitaji usajili wa Premium. Makundi ya bure ni Afya ya Watoto, Lishe Bora na Vidokezo vya Afya.</div><div id="premiumPackages"></div><div id="premiumArticleList"></div><div class="notice">Malipo ya Premium bado hayajaunganishwa. Usajili unaoonekana kuwa hai hutokana na rekodi ya ruhusa ya Supabase.</div></div>
 <div id="secretsSection" class="hidden"><h2>🔐 Siri Zilizofichwa</h2><p class="small">Makala hizi hununuliwa moja moja. Premium haiwezi kuzifungua.</p><div id="secretList"></div></div>
 <div id="offlineSection" class="hidden"><h2>Makala Zilizohifadhiwa Offline</h2><div id="offlineList"></div></div>
+<div id="contactSection" class="hidden"><h2>Wasiliana na Daktari</h2><div class="panel"><h3>Huduma ya simu ni BURE</h3><p>Unaweza kumpigia daktari moja kwa moja kwa kutumia namba:</p><div class="price">0625522505</div><a class="action gold" style="display:inline-block;text-decoration:none" href="tel:0625522505">📞 Piga Simu Sasa</a><p class="small">Gharama za kawaida za simu za mtandao wako zinaweza kutumika.</p></div></div>
+<div id="chatSection" class="hidden"><h2>Chat na Daktari</h2><div class="panel"><h3>Huduma ya mazungumzo – TSh 10,000</h3><p>Eleza changamoto yako kwa maandishi na daktari atakujibu ndani ya app baada ya huduma kuthibitishwa.</p><label for="chatProblem">Eleza changamoto yako</label><textarea id="chatProblem" class="auth-input" rows="5" placeholder="Andika changamoto yako hapa..."></textarea><button class="action gold" onclick="chatPaymentNotice()">Endelea – TSh 10,000</button><p class="notice">Mfumo wa malipo na ujumbe wa chat bado unaunganishwa. Usitume fedha kupitia sehemu hii kwa sasa; hakuna malipo yatakayokatwa.</p></div></div>
+<div id="shopSection" class="hidden"><h2>🛍️ Duka la Dawa</h2><div class="notice">Bidhaa, picha, bei na mfumo wa kuagiza vitaonekana hapa baada ya kuingiza bidhaa na kuunganisha mfumo wa oda na malipo.</div><div class="panel"><h3>Bidhaa zetu</h3><p>Kwa sasa hakuna bidhaa zilizowekwa dukani.</p></div></div>
+<div id="adsSection" class="hidden"><h2>Matangazo na Ofa</h2><div class="panel"><p>Sehemu ya matangazo ya DR. ILAKOZE AFYA.</p><p class="small">Matangazo yataonekana hapa baada ya msimamizi kuyaweka kupitia mfumo wa usimamizi.</p></div></div>
 <div id="searchSection" class="hidden"><h2>Matokeo ya Utafutaji</h2><div id="searchResults"></div></div>
 <div class="notice"><strong>Taarifa muhimu:</strong> App hii ni kwa ajili ya elimu ya afya. Tiba za asili zinaweza kuwa na madhara au kuingiliana na dawa. Dalili zikizidi, wasiliana na mtaalamu wa afya au nenda hospitalini.</div>
 </main>
@@ -68,7 +72,7 @@ const articles=[
 let currentUser=null,premiumActive=false;
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderCategories(){categoryGrid.innerHTML=categories.map(c=>`<button class="category-card" onclick="openCategory('${c.name}')"><span>${c.icon}</span><strong>${c.name}</strong></button>`).join('')}
-function hideAll(){['homeSection','contentSection','premiumSection','secretsSection','offlineSection','searchSection','accountSection'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function hideAll(){['homeSection','contentSection','premiumSection','secretsSection','offlineSection','searchSection','accountSection','contactSection','chatSection','shopSection','adsSection'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
 function setActive(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
 function showHome(btn){hideAll();homeSection.classList.remove('hidden');setActive(btn)}
 function showCategories(btn){showHome(btn)}
@@ -76,6 +80,11 @@ function showAccount(btn){hideAll();accountSection.classList.remove('hidden');se
 async function showPremium(btn){hideAll();premiumSection.classList.remove('hidden');setActive(btn);await refreshPremiumAccess();await renderPremiumArticles()}
 async function showSecrets(btn){hideAll();secretsSection.classList.remove('hidden');setActive(btn);await renderSecrets()}
 function showOffline(btn){hideAll();offlineSection.classList.remove('hidden');setActive(btn);renderOffline()}
+function showContact(btn){hideAll();contactSection.classList.remove('hidden');setActive(btn)}
+function showChat(btn){hideAll();chatSection.classList.remove('hidden');setActive(btn)}
+function showShop(btn){hideAll();shopSection.classList.remove('hidden');setActive(btn)}
+function showAds(btn){hideAll();adsSection.classList.remove('hidden');setActive(btn)}
+function chatPaymentNotice(){if(!currentUser){alert('Tafadhali ingia kwenye akaunti kwanza.');showAccount();return}if(!chatProblem.value.trim()){alert('Tafadhali eleza changamoto yako kwanza.');return}alert('Huduma ya Chat ni TSh 10,000. Mfumo salama wa malipo na kutuma ujumbe bado unaunganishwa. Hakuna malipo yaliyopokelewa.')}
 function articleHTML(a){return `<div class="article"><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.text)}</p><button class="action" onclick="saveOffline(${a.id})">Hifadhi Offline</button></div>`}
 function protectedHTML(a){return `<div class="article"><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.body)}</p><span class="small">Makala ya Premium</span></div>`}
 async function openCategory(name){
