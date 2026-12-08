@@ -1,20 +1,45 @@
 {
-  "background_color": "#11151b",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "DR ILAKOZE AFYA",
-  "orientation": "portrait",
-  "scope": "/dr-ilakoze-afya/",
-  "short_name": "Ilakoze Afya",
-  "start_url": "/dr-ilakoze-afya/",
-  "theme_color": "#071744",
+  "id": "/dr-ilakoze-afya/",
+  "name": "DR. ILAKOZE AFYA",
+  "short_name": "Dr Ilakoze",
   "description": "Elimu ya Afya, Tiba Asili, kwa Afya ya Kudumu.",
-  "id": "dr-ilakoze-afya",
   "lang": "sw",
-  "categories": [
-    "education",
-    "fitness",
-    "health",
-    "medical"
+  "start_url": "/dr-ilakoze-afya/",
+  "scope": "/dr-ilakoze-afya/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#071744",
+  "icons": [
+    {
+      "src": "/dr-ilakoze-afya/launchericon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/dr-ilakoze-afya/launchericon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/dr-ilakoze-afya/launchericon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/dr-ilakoze-afya/launchericon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/dr-ilakoze-afya/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/dr-ilakoze-afya/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
