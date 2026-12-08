@@ -37,7 +37,7 @@ footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.
 <div class="notice">Usishiriki password yako na mtu mwingine. Premium ya majaribio inaweza kuisha muda wake. Malipo halisi bado hayajaunganishwa.</div></div>
 <div id="homeSection"><h2>Makundi ya Afya</h2><div class="category-grid" id="categoryGrid"></div></div>
 <div id="contentSection" class="hidden"><button class="action" onclick="showCategories()">← Rudi kwenye makundi</button><h2 id="contentTitle"></h2><div id="contentList"></div></div>
-<div id="premiumSection" class="hidden"><h2>Vifurushi vya Premium</h2><div class="notice">Makundi mengi yanahitaji usajili wa Premium. Makundi ya bure ni Afya ya Watoto, Lishe Bora na Vidokezo vya Afya.</div><div id="premiumPackages"></div><div id="premiumArticleList"></div><div class="notice">Malipo ya Premium bado hayajaunganishwa. Usajili unaoonekana kuwa hai hutokana na rekodi ya ruhusa ya Supabase.</div></div>
+<div id="premiumSection" class="hidden"><h2>Vifurushi vya Premium</h2><div class="notice">Makundi mengi yanahitaji usajili wa Premium. Makundi ya bure ni Afya ya Watoto, Lishe Bora na Vidokezo vya Afya.</div><div id="premiumPackages"></div><div id="premiumPaymentForm" class="panel hidden"><h3>💳 Lipa kwa HaloPesa</h3><div class="notice"><strong>Mpokeaji:</strong> Ilakoze Stephano<br><strong>Namba:</strong> 0625522505<br><strong>Kiasi:</strong> <span id="premiumPayAmount">—</span><br>Hakikisha jina la mpokeaji linafanana kabla ya kutuma pesa.</div><p id="selectedPremiumPlan" class="small"></p><label for="premiumPayerPhone">Namba uliyotumia kulipa</label><input id="premiumPayerPhone" class="auth-input" type="tel" placeholder="Mfano 062XXXXXXX"><label for="premiumTransactionRef">Namba ya muamala (Transaction ID)</label><input id="premiumTransactionRef" class="auth-input" type="text" placeholder="Ingiza namba ya muamala"><button class="action gold" onclick="submitPremiumPayment()">Wasilisha ombi la Premium</button><button class="action" onclick="cancelPremiumPayment()">Ghairi</button><p id="premiumPaymentStatus" class="small"></p></div><div id="premiumArticleList"></div><div class="notice">Baada ya kutuma malipo, wasilisha Transaction ID. Premium itafunguliwa baada ya Admin kuhakiki muamala kwenye akaunti halisi ya HaloPesa.</div></div>
 <div id="secretsSection" class="hidden"><h2>🔐 Siri Zilizofichwa</h2><p class="small">Makala hizi hununuliwa moja moja. Premium haiwezi kuzifungua.</p><div id="secretList"></div></div>
 <div id="offlineSection" class="hidden"><h2>Makala Zilizohifadhiwa Offline</h2><div id="offlineList"></div></div>
 <div id="contactSection" class="hidden"><h2>Wasiliana na Daktari</h2><div class="panel"><h3>Huduma ya simu ni BURE</h3><p>Unaweza kumpigia daktari moja kwa moja kwa kutumia namba:</p><div class="price">0625522505</div><a class="action gold" style="display:inline-block;text-decoration:none" href="tel:0625522505">📞 Piga Simu Sasa</a><p class="small">Gharama za kawaida za simu za mtandao wako zinaweza kutumika.</p></div></div>
@@ -48,7 +48,7 @@ footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.
 <h2>⚙️ ADMIN CONTROL PANEL</h2><div id="adminWelcome" class="notice">Eneo la usimamizi wa DR. ILAKOZE AFYA.</div>
 <div class="panel"><h3>📝 Andika / Chapisha Makala</h3><label>Kichwa cha makala</label><input id="articleTitle" class="auth-input" placeholder="Andika kichwa cha makala"><label>Kundi la afya</label><select id="articleCategory" class="auth-input"><option value="">Chagua kundi la afya</option></select><label>Aina ya makala</label><select id="articleAccess" class="auth-input"><option value="free">Bure</option><option value="premium">Premium</option><option value="secret">Siri Zilizofichwa</option></select><label>Bei (TSh) – kwa Siri Zilizofichwa</label><input id="articlePrice" class="auth-input" type="number" min="0" value="2000"><label>Maudhui ya makala</label><textarea id="articleBody" class="auth-input" rows="10" placeholder="Andika maudhui kamili ya makala hapa..."></textarea><input type="hidden" id="editingArticleId" value=""><button id="saveArticleButton" class="action gold" onclick="adminSaveArticle()">Hifadhi na Chapisha Makala</button><button id="cancelArticleEditButton" class="action hidden" onclick="adminCancelArticleEdit()">Ghairi uhariri</button><div id="adminArticlesList"></div></div><div class="panel"><h3>📢 Ongeza Poster / Tangazo</h3><label>Kichwa</label><input id="adTitle" class="auth-input" placeholder="Kichwa cha tangazo"><label>Maelezo</label><textarea id="adBody" class="auth-input" rows="3" placeholder="Andika maelezo ya tangazo"></textarea><label>Picha ya poster</label><input id="adImage" class="auth-input" type="file" accept="image/*"><button class="action gold" onclick="adminAddAd()">Chapisha Tangazo</button><div id="adminAdsList"></div></div>
 <div class="panel"><h3>🛍️ Ongeza Bidhaa Dukani</h3><label>Jina la bidhaa</label><input id="productName" class="auth-input" placeholder="Jina la bidhaa"><label>Maelezo</label><textarea id="productDescription" class="auth-input" rows="3" placeholder="Maelezo ya bidhaa"></textarea><label>Bei (TSh)</label><input id="productPrice" class="auth-input" type="number" min="0" placeholder="Bei"><label>Picha ya bidhaa</label><input id="productImage" class="auth-input" type="file" accept="image/*"><button class="action gold" onclick="adminAddProduct()">Ongeza Bidhaa</button><div id="adminProductsList"></div></div>
-<div class="panel"><h3>💰 Uhakiki wa Malipo ya HaloPesa</h3><p class="small">Kagua muamala kwenye akaunti halisi ya HaloPesa kabla ya kuidhinisha. Usithibitishe kwa kutegemea picha ya skrini pekee.</p><button class="action" onclick="adminLoadChatPayments()">Pakia maombi ya malipo</button><div id="adminChatPayments"></div></div><div class="panel"><h3>💬 Chat za Wateja</h3><button class="action" onclick="adminLoadChats()">Pakia mazungumzo</button><div id="adminChatsList"></div><div id="adminChatMessages"></div></div>
+<div class="panel"><h3>💎 Uhakiki wa Malipo ya Premium</h3><p class="small">Kagua muamala kwenye akaunti halisi ya HaloPesa kabla ya kuidhinisha.</p><button class="action" onclick="adminLoadPremiumPayments()">Pakia maombi ya Premium</button><div id="adminPremiumPayments"></div></div><div class="panel"><h3>💰 Uhakiki wa Malipo ya Chat</h3><p class="small">Kagua muamala kwenye akaunti halisi ya HaloPesa kabla ya kuidhinisha. Usithibitishe kwa kutegemea picha ya skrini pekee.</p><button class="action" onclick="adminLoadChatPayments()">Pakia maombi ya malipo</button><div id="adminChatPayments"></div></div><div class="panel"><h3>💬 Chat za Wateja</h3><button class="action" onclick="adminLoadChats()">Pakia mazungumzo</button><div id="adminChatsList"></div><div id="adminChatMessages"></div></div>
 </div>
 <div id="searchSection" class="hidden"><h2>Matokeo ya Utafutaji</h2><div id="searchResults"></div></div>
 <div class="notice"><strong>Taarifa muhimu:</strong> App hii ni kwa ajili ya elimu ya afya. Tiba za asili zinaweza kuwa na madhara au kuingiliana na dawa. Dalili zikizidi, wasiliana na mtaalamu wa afya au nenda hospitalini.</div>
@@ -60,7 +60,7 @@ footer{text-align:center;background:var(--blue);padding:28px 12px;line-height:1.
 const SUPABASE_URL='https://mekciwfyenmbgizbsofa.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_2GqaQcUXh8kbrt8WnCNXJA_XA7RS7me';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const categories=[{name:'Afya ya Wanawake',icon:'👩'},{name:'Afya ya Mwanaume',icon:'👨'},{name:'Afya ya Watoto',icon:'👶'},{name:'Lishe Bora',icon:'🥗'},{name:'Dawa za Asili',icon:'🌿'},{name:'Ujauzito',icon:'🤰'},{name:'Vyakula na Vinywaji',icon:'🍎'},{name:'Video za Afya',icon:'🎥'},{name:'Elimu ya Miti Dawa',icon:'🌱'},{name:'Vidokezo vya Afya',icon:'🩺'}];
+const categories=[{name:'Afya ya Wanawake',icon:'👩'},{name:'Afya ya Mwanamume',icon:'👨'},{name:'Afya ya Watoto',icon:'👶'},{name:'Lishe Bora',icon:'🥗'},{name:'Dawa za Asili',icon:'🌿'},{name:'Ujauzito',icon:'🤰'},{name:'Vyakula na Vinywaji',icon:'🍎'},{name:'Video za Afya',icon:'🎥'},{name:'Elimu ya Miti Dawa',icon:'🌱'},{name:'Vidokezo vya Afya',icon:'🩺'}];
 const freeCategories=['Afya ya Watoto','Lishe Bora','Vidokezo vya Afya'];
 /* Makala za bure pekee zinabaki ndani ya faili. */
 const articles=[
@@ -91,7 +91,7 @@ function showContact(btn){hideAll();contactSection.classList.remove('hidden');se
 function showChat(btn){hideAll();chatSection.classList.remove('hidden');setActive(btn);if(currentUser){loadMyChatPayments();loadMyConversations()}}
 function showShop(btn){hideAll();shopSection.classList.remove('hidden');setActive(btn);loadPublicProducts()}
 function showAds(btn){hideAll();adsSection.classList.remove('hidden');setActive(btn);loadPublicAds()}
-async function showAdmin(btn){hideAll();setActive(btn);if(!currentUser){alert('Ingia kwanza.');showAccount();return}const ok=await checkAdmin();if(!ok){alert('Huna ruhusa ya Admin.');showHome();return}adminSection.classList.remove('hidden');await adminLoadAds();await adminLoadProducts();await adminLoadArticles();}
+async function showAdmin(btn){hideAll();setActive(btn);if(!currentUser){alert('Ingia kwanza.');showAccount();return}const ok=await checkAdmin();if(!ok){alert('Huna ruhusa ya Admin.');showHome();return}adminSection.classList.remove('hidden');await adminLoadAds();await adminLoadProducts();await adminLoadArticles();await adminLoadPremiumPayments();}
 async function submitChatPayment(){try{if(!currentUser){alert('Tafadhali ingia kwenye akaunti kwanza.');showAccount();return}const problem=document.getElementById('chatProblem').value.trim(),phone=document.getElementById('chatPayerPhone').value.trim(),reference=document.getElementById('chatTransactionRef').value.trim(),status=document.getElementById('chatPaymentStatus');if(!problem||!phone||!reference){alert('Jaza changamoto, namba ya simu uliyotumia na namba ya muamala.');return}if(!/^[0-9+ ]{9,16}$/.test(phone)){alert('Angalia namba ya simu uliyoingiza.');return}const {data:existing,error:checkError}=await supabaseClient.from('chat_payments').select('id,status').eq('transaction_reference',reference).maybeSingle();if(checkError)throw checkError;if(existing){alert('Namba hii ya muamala tayari imewasilishwa.');return}const {error}=await supabaseClient.from('chat_payments').insert({user_id:currentUser.id,amount_tsh:10000,status:'pending',payment_method:'HaloPesa',payer_phone:phone,transaction_reference:reference,problem});if(error)throw error;status.textContent='Ombi limetumwa. Malipo yako yako kwenye ukaguzi wa Admin. Chat haitafunguliwa mpaka malipo yahakikiwe.';status.classList.remove('hidden');await loadMyChatPayments()}catch(e){alert('Imeshindikana kuwasilisha ombi: '+e.message)}}
 async function loadMyChatPayments(){if(!currentUser)return;const {data,error}=await supabaseClient.from('chat_payments').select('id,amount_tsh,status,created_at,transaction_reference').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(5);if(error){console.warn(error);return}const el=document.getElementById('chatPaymentStatus');if(data&&data.length){el.innerHTML='Maombi yako ya karibuni:<br>'+data.map(x=>`TSh ${Number(x.amount_tsh).toLocaleString('en-US')} · ${escapeHTML(x.status)} · ${escapeHTML(x.transaction_reference||'')}`).join('<br>')}}
 let activeMyConversation=null;
@@ -143,7 +143,7 @@ function saveOffline(id){const saved=JSON.parse(localStorage.getItem('offlineArt
 function renderOffline(){const saved=JSON.parse(localStorage.getItem('offlineArticles')||'[]');const rows=articles.filter(a=>saved.includes(a.id));offlineList.innerHTML=rows.length?rows.map(articleHTML).join(''):'<p>Hujahifadhi makala yoyote bado.</p>'}
 async function refreshPremiumAccess(){
  if(!currentUser){premiumActive=false;premiumStatus.textContent='Ingia kwenye akaunti ili kukagua Premium.';return false}
- const {data,error}=await supabaseClient.from('premium_entitlements').select('expires_at').eq('user_id',currentUser.id).maybeSingle();
+ const {data,error}=await supabaseClient.from('premium_entitlements').select('expires_at').eq('user_id',currentUser.id).gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false}).limit(1).maybeSingle();
  if(error){premiumActive=false;premiumStatus.textContent='Imeshindikana kuthibitisha Premium. Jaribu tena.';console.error(error);return false}
  premiumActive=!!data&&new Date(data.expires_at).getTime()>Date.now();
  premiumStatus.textContent=premiumActive?'Premium iko hai hadi: '+new Date(data.expires_at).toLocaleString('sw-TZ'):'Huna usajili wa Premium unaoendelea.';
@@ -196,9 +196,63 @@ async function adminLoadChats(){const el=document.getElementById('adminChatsList
 async function adminOpenChat(id){window.activeAdminConversation=id;const el=document.getElementById('adminChatMessages');const {data,error}=await supabaseClient.from('chat_messages').select('id,sender_role,message,created_at').eq('conversation_id',id).order('created_at');if(error){el.textContent=error.message;return}el.innerHTML=(data||[]).map(m=>`<div class="article"><b>${m.sender_role==='doctor'?'Daktari':'Mteja'}</b><p>${escapeHTML(m.message)}</p><span class="small">${new Date(m.created_at).toLocaleString('sw-TZ')}</span></div>`).join('')+`<textarea id="doctorReply" class="auth-input" rows="3" placeholder="Andika jibu lako..."></textarea><button class="action gold" onclick="adminSendReply()">Tuma Jibu</button>`}
 async function adminSendReply(){const message=document.getElementById('doctorReply').value.trim();if(!message||!window.activeAdminConversation)return;const {error}=await supabaseClient.from('chat_messages').insert({conversation_id:window.activeAdminConversation,sender_role:'doctor',message});if(error){alert(error.message);return}await adminOpenChat(window.activeAdminConversation)}
 
-const packageRows=[['Premium – Mwezi 1','TSh 3,000'],['Premium – Miezi 3','TSh 5,000'],['Premium – Miezi 6','TSh 9,000'],['Premium – Miezi 12','TSh 17,000']];
-premiumPackages.innerHTML=packageRows.map(p=>`<div class="panel"><h3>${p[0]}</h3><div class="price">${p[1]}</div><button class="action gold" onclick="paymentNotice()">Jiunge</button></div>`).join('');
-function paymentNotice(){alert('Mfumo wa malipo ya Premium bado haujaunganishwa. Usajili haujaanzishwa.')}
+const packageRows=[
+ {key:'month_1',name:'Premium – Mwezi 1',amount:3000,days:30},
+ {key:'month_3',name:'Premium – Miezi 3',amount:5000,days:90},
+ {key:'month_6',name:'Premium – Miezi 6',amount:9000,days:180},
+ {key:'month_12',name:'Premium – Miezi 12',amount:17000,days:365}
+];
+let selectedPremiumPlan=null;
+premiumPackages.innerHTML=packageRows.map(p=>`<div class="panel"><h3>${p.name}</h3><div class="price">TSh ${p.amount.toLocaleString('en-US')}</div><button class="action gold" onclick="choosePremiumPlan('${p.key}')">Chagua kifurushi</button></div>`).join('');
+function choosePremiumPlan(key){
+ if(!currentUser){alert('Ingia kwenye akaunti kwanza ili kuomba Premium.');showAccount();return}
+ selectedPremiumPlan=packageRows.find(p=>p.key===key);
+ if(!selectedPremiumPlan){alert('Kifurushi hakijatambulika.');return}
+ document.getElementById('premiumPaymentForm').classList.remove('hidden');
+ document.getElementById('premiumPayAmount').textContent='TSh '+selectedPremiumPlan.amount.toLocaleString('en-US');
+ document.getElementById('selectedPremiumPlan').textContent=selectedPremiumPlan.name+' · siku '+selectedPremiumPlan.days;
+ document.getElementById('premiumPaymentStatus').textContent='';
+ document.getElementById('premiumPaymentForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function cancelPremiumPayment(){selectedPremiumPlan=null;document.getElementById('premiumPaymentForm').classList.add('hidden')}
+async function submitPremiumPayment(){
+ try{
+  if(!currentUser){alert('Ingia kwenye akaunti kwanza.');showAccount();return}
+  if(!selectedPremiumPlan){alert('Chagua kifurushi kwanza.');return}
+  const phone=document.getElementById('premiumPayerPhone').value.trim();
+  const reference=document.getElementById('premiumTransactionRef').value.trim();
+  const statusEl=document.getElementById('premiumPaymentStatus');
+  if(!/^[0-9+ ]{9,16}$/.test(phone)||!reference){alert('Weka namba sahihi ya simu na Transaction ID.');return}
+  const {data:existing,error:checkError}=await supabaseClient.from('premium_payment_requests').select('id').eq('transaction_reference',reference).maybeSingle();
+  if(checkError)throw checkError;
+  if(existing){alert('Transaction ID hii tayari imetumika.');return}
+  const {error}=await supabaseClient.from('premium_payment_requests').insert({
+   user_id:currentUser.id,plan_key:selectedPremiumPlan.key,amount_tsh:selectedPremiumPlan.amount,
+   duration_days:selectedPremiumPlan.days,payment_method:'HaloPesa',payer_phone:phone,
+   transaction_reference:reference,status:'pending'
+  });
+  if(error)throw error;
+  statusEl.textContent='Ombi lako limepokelewa na linasubiri uhakiki wa Admin. Premium haitafunguliwa mpaka malipo yathibitishwe.';
+  document.getElementById('premiumPayerPhone').value='';
+  document.getElementById('premiumTransactionRef').value='';
+ }catch(e){alert('Imeshindikana kutuma ombi: '+e.message)}
+}
+async function adminLoadPremiumPayments(){
+ const el=document.getElementById('adminPremiumPayments');el.textContent='Inapakia maombi...';
+ const {data,error}=await supabaseClient.from('premium_payment_requests').select('id,user_id,plan_key,amount_tsh,duration_days,payment_method,payer_phone,transaction_reference,status,created_at').order('created_at',{ascending:false});
+ if(error){el.textContent='Hitilafu: '+error.message;return}
+ el.innerHTML=(data||[]).map(p=>`<div class="article"><b>Ombi #${p.id} · TSh ${Number(p.amount_tsh).toLocaleString('en-US')}</b><p>Kifurushi: ${escapeHTML(p.plan_key)} (${p.duration_days} siku)<br>Njia: ${escapeHTML(p.payment_method)}<br>Namba ya mlipaji: ${escapeHTML(p.payer_phone)}<br>Transaction ID: <strong>${escapeHTML(p.transaction_reference)}</strong><br>Hali: <strong>${escapeHTML(p.status)}</strong><br>${new Date(p.created_at).toLocaleString('sw-TZ')}</p>${p.status==='pending'?`<button class="action gold" onclick="adminDecidePremiumPayment(${p.id},'paid')">Thibitisha amelipa</button><button class="action red" onclick="adminDecidePremiumPayment(${p.id},'rejected')">Kataa</button>`:''}</div>`).join('')||'Hakuna maombi ya Premium bado.';
+}
+async function adminDecidePremiumPayment(id,newStatus){
+ const msg=newStatus==='paid'?'Umekagua muamala kwenye akaunti halisi ya HaloPesa na kuthibitisha malipo?':'Unataka kukataa ombi hili?';
+ if(!confirm(msg))return;
+ const {error}=await supabaseClient.from('premium_payment_requests').update({
+  status:newStatus,verified_at:new Date().toISOString(),verified_by:currentUser.id
+ }).eq('id',id).eq('status','pending');
+ if(error){alert('Imeshindikana kusasisha ombi: '+error.message);return}
+ alert(newStatus==='paid'?'Malipo yamethibitishwa. Hakikisha trigger ya database imewekwa ili Premium ianze.':'Ombi limekataliwa.');
+ await adminLoadPremiumPayments();await refreshPremiumAccess();await renderPremiumArticles();
+}
 renderCategories();populateArticleCategories();refreshAuthUI();
 </script>
 </body></html>
